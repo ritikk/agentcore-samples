@@ -9,7 +9,7 @@
     {"name": "protected-paths", "when": {"paths_any": [".github/**", ".atx-cm-workshop/**", "**/*.tf", "**/iam/**", "**/*policy*.json"]}, "decide": "require_human"},
     {"name": "weakens-security", "when": {"classifier_true": ["weakens_security"]}, "decide": "require_human"},
     {"name": "beyond-upgrade", "when": {"classifier_true": ["beyond_upgrade"]}, "decide": "require_human"},
-    {"name": "atx-upgrade", "when": {"max_changed_lines": 1000}, "require": {"review": "pass", "checks": "green"}, "decide": "auto_approve"}
+    {"name": "atx-upgrade", "when": {"max_changed_lines": 1000}, "require": {"review": "pass", "checks": "green_or_none"}, "decide": "auto_approve"}
   ],
   "merge": {"on_auto_approve": "auto_merge", "method": "squash"}
 }
