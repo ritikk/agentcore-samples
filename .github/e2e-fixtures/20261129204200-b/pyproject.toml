@@ -1,0 +1,6 @@
+[project]
+name = "runtime-fixture-20261129204200-b"
+version = "0.1.0"
+description = "Runtime pin fixture used by the atx-cm-workshop CI checks."
+requires-python = ">=3.12"
+dependencies = []
