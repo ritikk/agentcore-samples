@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "mode": "observe",
+  "mode": "enforce",
   "classifiers": {
     "weakens_security": "Does this change make security weaker: broaden IAM permissions or resource access, open network exposure, expose, hardcode or log a secret, disable or downgrade encryption or authentication, or move a dependency to an older or known-vulnerable version? A like-for-like rewrite of the same AWS calls is not weaker.",
     "beyond_upgrade": "Does this change do anything other than the dependency, runtime or SDK upgrade itself, such as new features, changed business logic, or refactors the upgrade does not need? Applying the same upgrade to another app in the repo counts as part of the upgrade."
