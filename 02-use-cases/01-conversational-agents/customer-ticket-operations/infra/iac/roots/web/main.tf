@@ -151,7 +151,7 @@ resource "aws_iam_role_policy" "edge" {
 resource "aws_lambda_function" "edge" {
   function_name    = "${var.name_prefix}_edge_auth"
   role             = aws_iam_role.edge.arn
-  runtime          = "nodejs22.x"
+  runtime          = "nodejs24.x"
   handler          = "index.handler"
   timeout          = 5
   memory_size      = 256
