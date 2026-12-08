@@ -303,7 +303,7 @@ def _create_lambda_functions(lambda_client, role_arn: str, region: str) -> dict[
             try:
                 resp = lambda_client.create_function(
                     FunctionName=func_name,
-                    Runtime="nodejs20.x",
+                    Runtime="nodejs24.x",
                     Role=role_arn,
                     Handler="index.handler",
                     Code={"ZipFile": zip_bytes},

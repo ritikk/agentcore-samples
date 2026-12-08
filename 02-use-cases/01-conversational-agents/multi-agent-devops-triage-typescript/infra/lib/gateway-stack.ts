@@ -28,7 +28,7 @@ export class GatewayStack extends Stack {
 
     // --- Lambda target: the mock service catalog -------------------------
     const catalogFn = new lambda.Function(this, 'ServiceCatalogFn', {
-      runtime: lambda.Runtime.NODEJS_22_X,
+      runtime: lambda.Runtime.NODEJS_24_X,
       architecture: lambda.Architecture.ARM_64,
       handler: 'index.handler',
       code: lambda.Code.fromAsset(path.join(here, '..', 'lambda', 'service-catalog')),

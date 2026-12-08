@@ -26,7 +26,7 @@ docker run --rm \
   -v "$(pwd)/lambda-layer-temp/nodejs:/var/task" \
   -w /var/task \
   --entrypoint /bin/bash \
-  public.ecr.aws/lambda/nodejs:20 \
+  public.ecr.aws/lambda/nodejs:24 \
   -c "$INSTALL_CMD"
 
 # Create layer zip
