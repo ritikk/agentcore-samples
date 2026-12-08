@@ -29,12 +29,12 @@ This tutorial uses the [spring-ai-agentcore](https://github.com/spring-ai-commun
 * Hosting Spring Boot agents on Amazon Bedrock AgentCore runtime
 * Using Spring AI `ChatClient` with Amazon Bedrock models
 * `@AgentCoreInvocation` annotation as the Java equivalent of Python's `@app.entrypoint`
-* Corretto 21 Docker image
+* Corretto 25 Docker image
 * CDK infrastructure with `CfnRuntime` L1 construct
 
 ## Prerequisites
 
-* Java 21 (Amazon Corretto recommended)
+* Java 25 (Amazon Corretto recommended)
 * Maven 3.9+
 * Docker
 * Node.js 18+ and npm (for CDK)

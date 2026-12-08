@@ -1,9 +1,14 @@
 # Build stage
-FROM amazoncorretto:21-al2023 AS builder
+FROM amazoncorretto:25-al2023 AS builder
+ARG MAVEN_VERSION=3.9.9
+RUN dnf install -y tar gzip && dnf clean all && \
+    curl -fsSL https://archive.apache.org/dist/maven/maven-3/${MAVEN_VERSION}/binaries/apache-maven-${MAVEN_VERSION}-bin.tar.gz \
+    | tar -xz -C /opt && \
+    ln -s /opt/apache-maven-${MAVEN_VERSION}/bin/mvn /usr/bin/mvn
 WORKDIR /app
 COPY pom.xml .
 COPY src ./src
-RUN yum install -y maven && mvn clean package -DskipTests
+RUN mvn clean package -DskipTests
 
 # Runtime stage — Ubuntu for Playwright/Chromium support
 FROM ubuntu:24.04
@@ -12,7 +17,7 @@ WORKDIR /app
 ENV DEBIAN_FRONTEND=noninteractive
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    openjdk-21-jre-headless curl ca-certificates gnupg \
+    openjdk-25-jre-headless curl ca-certificates gnupg \
     && curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
     && apt-get install -y --no-install-recommends nodejs \
     && npx playwright install --with-deps chromium \
