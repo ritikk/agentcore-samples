@@ -279,7 +279,7 @@ their exact text rather than paraphrased.
 
 ## Prerequisites
 
-- Python 3.11+, Node 20+ and `npm install -g @aws/agentcore aws-cdk`
+- Python 3.13+, Node 20+ and `npm install -g @aws/agentcore aws-cdk`
 - AWS credentials, a bootstrapped account, and Bedrock model access
 - An Okta org with **API Access Management** *and* **Cross App Access / AI Agents**
   (often listed as *Agent to Agent Connections* under Settings → Features), plus a

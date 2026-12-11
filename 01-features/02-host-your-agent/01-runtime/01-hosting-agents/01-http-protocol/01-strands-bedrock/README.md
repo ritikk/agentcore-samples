@@ -37,7 +37,7 @@ New Runtime suits agents that are sensitive to cold-start latency, especially wi
 
 ## Prerequisites
 
-- Python 3.10+ (3.12+ recommended)
+- Python 3.13+
 - [uv](https://docs.astral.sh/uv/getting-started/installation/) installed (for building the arm64 deployment package)
 - The `zip` command-line tool (`deploy.py` shells out to it)
 - AWS CLI configured with credentials
@@ -49,7 +49,7 @@ No Docker required — deployment uses direct code upload (zip to S3).
 Use a virtual environment. On a Homebrew or system Python, a bare `pip install` fails with an `externally-managed-environment` error (PEP 668):
 
 ```bash
-uv venv --python 3.12
+uv venv --python 3.13
 source .venv/bin/activate
 uv pip install -r requirements.txt
 ```
@@ -379,7 +379,7 @@ There is no snapshot to tear down separately — deleting the runtime disposes o
 ## Quick Start
 
 ```bash
-uv venv --python 3.12 && source .venv/bin/activate
+uv venv --python 3.13 && source .venv/bin/activate
 uv pip install -r requirements.txt
 
 # Test locally

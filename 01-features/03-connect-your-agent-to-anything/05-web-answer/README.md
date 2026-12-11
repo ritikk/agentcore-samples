@@ -31,7 +31,7 @@ can compare sources or control its own synthesis process.
 
 ## Prerequisites
 
-- Python 3.10 or later.
+- Python 3.13 or later.
 - AWS credentials with permission to create IAM, Cognito, and AgentCore Gateway resources.
 - An AWS account with Amazon Bedrock and AgentCore enabled.
 - Web Answer availability in `us-east-1`.

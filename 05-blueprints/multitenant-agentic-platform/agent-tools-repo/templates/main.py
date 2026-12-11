@@ -2,7 +2,7 @@ from bedrock_agentcore import BedrockAgentCoreApp
 from strands import Agent
 import boto3
 import os
-from datetime import datetime
+from datetime import datetime, timezone
 import uuid
 import json
 
@@ -32,7 +32,7 @@ def send_usage_to_sqs(input_tokens, output_tokens, total_tokens, user_message, r
     try:
         message_body = {
             "id": str(uuid.uuid4()),
-            "timestamp": datetime.utcnow().isoformat(),
+            "timestamp": datetime.now(timezone.utc).replace(tzinfo=None).isoformat(),
             "tenant_id": tenant_id,
             "input_tokens": input_tokens,
             "output_tokens": output_tokens,

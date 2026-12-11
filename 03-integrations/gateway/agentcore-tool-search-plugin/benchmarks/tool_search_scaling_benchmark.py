@@ -376,7 +376,7 @@ def benchmark_all_tools(tool_count: int, tools: list[dict], region: str, gateway
     start = time.time()
     agent = Agent(model=model, tools=[mcp_client],
                   system_prompt="You are helpful. Use tools when needed.")
-    response = agent("What is the weather in Seattle?")
+    agent("What is the weather in Seattle?")
     elapsed = time.time() - start
 
     input_tokens = _count_tokens_for_tools(tools)
@@ -412,7 +412,7 @@ def benchmark_semantic_search(tool_count: int, gateway_id: str, region: str) -> 
         plugin = AgentCoreToolSearchPlugin(mcp_client=mcp_client)
         agent = Agent(model=model, tools=[], plugins=[plugin],
                       system_prompt="You are helpful. Use tools when needed.")
-        response = agent("What is the weather in Seattle?")
+        agent("What is the weather in Seattle?")
     elapsed = time.time() - start
 
     tools_loaded = len(plugin._loaded_tool_names)
@@ -454,7 +454,7 @@ def benchmark_regex_search(tool_count: int, gateway_id: str, region: str) -> Ben
         plugin = AgentCoreToolSearchPlugin(mcp_client=mcp_client, intent_provider=regex_provider)
         agent = Agent(model=model, tools=[], plugins=[plugin],
                       system_prompt="You are helpful. Use tools when needed.")
-        response = agent("What is the weather in Seattle?")
+        agent("What is the weather in Seattle?")
     elapsed = time.time() - start
 
     tools_loaded = len(plugin._loaded_tool_names)

@@ -94,7 +94,7 @@ only need M2M.
    API → Authorization Servers.
 4. **AWS credentials** with permission to call `kms`, `sts`, and
    `bedrock-agentcore-control`.
-5. **Python 3.10+.**
+5. **Python 3.13+.**
 
 ## One-time setup
 

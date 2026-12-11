@@ -89,7 +89,7 @@ what your agent gets, so dependencies are vendored for the target platform, not
 for your laptop:
 
 ```bash
-uv pip install --python-platform aarch64-manylinux2014 --python-version 3.12 \
+uv pip install --python-platform aarch64-manylinux2014 --python-version 3.13 \
     --target build/ --only-binary :all: -r requirements.txt
 ```
 

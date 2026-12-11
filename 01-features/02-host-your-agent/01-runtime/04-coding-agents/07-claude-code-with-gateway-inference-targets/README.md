@@ -49,7 +49,7 @@ stay valid until they expire.
 
 - AWS account with access to Amazon Bedrock AgentCore and the desired Claude models
 - AWS CLI configured with credentials
-- Python 3.10+ and `boto3` recent enough to support inference gateway targets
+- Python 3.13+ and `boto3` recent enough to support inference gateway targets
   (`pip install --upgrade boto3`)
 - Docker with buildx (the image is built for ARM64, which AgentCore Runtime requires)
 

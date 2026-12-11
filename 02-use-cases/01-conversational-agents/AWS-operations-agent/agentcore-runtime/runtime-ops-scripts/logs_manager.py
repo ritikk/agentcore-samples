@@ -5,7 +5,7 @@ Logs Manager - Get CloudWatch logs for AgentCore Runtimes
 
 import boto3
 import sys
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 
 class LogsManager:
@@ -40,7 +40,7 @@ class LogsManager:
             stream_name = latest_stream["logStreamName"]
 
             # Calculate time range (last hour)
-            end_time = datetime.utcnow()
+            end_time = datetime.now(timezone.utc).replace(tzinfo=None)
             start_time = end_time - timedelta(hours=1)
 
             # Get log events

@@ -139,7 +139,7 @@ def main() -> int:
         os.environ["AWS_DEFAULT_REGION"] = args.region
 
     try:
-        import strands_evals
+        import strands_evals  # noqa: F401
     except ImportError:
         print(
             "ERROR: the skill evaluators need the strands-agents-evals package. "

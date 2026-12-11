@@ -1,7 +1,6 @@
 """Shared test fixtures and configuration."""
 import os
 import sys
-import tempfile
 
 import pytest
 

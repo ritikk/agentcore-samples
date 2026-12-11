@@ -180,7 +180,7 @@ class DcrPayloadTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         try:
-            from cryptography.hazmat.primitives.asymmetric import rsa
+            from cryptography.hazmat.primitives.asymmetric import rsa  # noqa: F401
         except ImportError:
             raise unittest.SkipTest("cryptography not installed")
         cls.mod = load_setup_module("01_create_okta_service_app.py", "okta_create_app_dcr")

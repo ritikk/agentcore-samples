@@ -112,9 +112,9 @@ class LangGraphAgentService(AgentService):
 
                         # Find the correct tool name
                         tavily_tool = None
-                        for tool in tools_list.tools:
-                            if "tavily" in tool.name.lower():
-                                tavily_tool = tool
+                        for mcp_tool in tools_list.tools:
+                            if "tavily" in mcp_tool.name.lower():
+                                tavily_tool = mcp_tool
                                 break
 
                         if not tavily_tool:

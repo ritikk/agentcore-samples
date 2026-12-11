@@ -58,7 +58,7 @@ credential chain — no static access keys anywhere.
 
 ## Prerequisites
 
-- Python 3.10+ with **`boto3 >= 1.43.72`** (the version that ships the `lambda-microvms` client)
+- Python 3.13+ with **`boto3 >= 1.43.72`** (the version that ships the `lambda-microvms` client)
 - AWS CLI configured (`aws sts get-caller-identity`)
 - Amazon Bedrock Claude Haiku enabled in your region
 - A region where Lambda MicroVMs are available: `us-east-1`, `us-east-2`, `us-west-2`, `eu-west-1`, `ap-northeast-1`

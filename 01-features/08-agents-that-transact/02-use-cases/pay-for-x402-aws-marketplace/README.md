@@ -89,7 +89,7 @@ The agent can't spend more than you allow. The sample enforces five limits:
 
 ## Prerequisites
 
-- Python 3.10 or later
+- Python 3.13 or later
 - AWS credentials for an identity that can create IAM roles and AgentCore payments resources, in a
   [Region where AgentCore payments is
   available](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-regions.html)

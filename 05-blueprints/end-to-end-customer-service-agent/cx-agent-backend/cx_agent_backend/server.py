@@ -1,6 +1,6 @@
 """FastAPI application definition"""
 
-from datetime import datetime
+from datetime import datetime, timezone
 import time
 from uuid import UUID
 
@@ -99,7 +99,7 @@ def create_app() -> FastAPI:
                 return {
                     "output": {
                         "message": "Feedback received",
-                        "timestamp": datetime.utcnow().isoformat(),
+                        "timestamp": datetime.now(timezone.utc).replace(tzinfo=None).isoformat(),
                     }
                 }
 
@@ -115,7 +115,7 @@ def create_app() -> FastAPI:
             # Return agent contract format with metadata
             output = {
                 "message": message.content,
-                "timestamp": datetime.utcnow().isoformat(),
+                "timestamp": datetime.now(timezone.utc).replace(tzinfo=None).isoformat(),
                 "model": settings.default_model,
             }
 

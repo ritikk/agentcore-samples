@@ -149,7 +149,7 @@ session
 | **Bedrock model access** | `global.anthropic.claude-sonnet-4-6` enabled in your Region|
 | **`AWS_REGION` set** | Region for deployment |
 | **GPU capacity** | `g6.xlarge` in your Region |
-| **Python 3.10+** | with **boto3/botocore ≥ 1.43.72** |
+| **Python 3.13+** | with **boto3/botocore ≥ 1.43.72** |
 | **[`uv`](https://docs.astral.sh/uv/)** | vendors Linux wheels for both artifact types |
 | **A container CLI** | [Finch](https://runfinch.com/), Docker, nerdctl or Podman. `deploy.py` probes it with `<cli> info` before creating anything |
 | **A default VPC** | or set `CP_SUBNET_ID` and `CP_SECURITY_GROUP_ID` together |

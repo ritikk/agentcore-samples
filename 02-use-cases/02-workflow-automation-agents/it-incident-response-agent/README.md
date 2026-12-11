@@ -254,7 +254,7 @@ node -e 'process.exit(+process.versions.node.split(".")[0] >= 20 ? 0 : 1)' \
   || { echo "ERROR: Node.js 20+ required by the AgentCore CLI (found $(node -v))"; exit 1; }
 agentcore --version | grep -q '^0\.' \
   || { echo "ERROR: these samples need AgentCore CLI v0. Run: npm install -g @aws/agentcore@0.30.0"; exit 1; }
-4. **Python 3.11+** and **uv** ([install](https://docs.astral.sh/uv/getting-started/installation/))
+4. **Python 3.13+** and **uv** ([install](https://docs.astral.sh/uv/getting-started/installation/))
 5. **Docker** (for building the agent container image)
 6. **CDK bootstrapped**: `cdk bootstrap aws://ACCOUNT/REGION`
 

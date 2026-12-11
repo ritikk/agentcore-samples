@@ -89,7 +89,7 @@ agent-infra/endpoint.py          boto3: list, create, update, and delete runtime
 ## Prerequisites
 
 - AWS CLI v2 with credentials for the target account (used for the CloudFormation, S3, and Lambda steps)
-- bash, `zip`, and Python 3.10+ with `venv`. `deploy.sh` creates `.venv/` and installs the latest boto3 there,
+- bash, `zip`, and Python 3.13+ with `venv`. `deploy.sh` creates `.venv/` and installs the latest boto3 there,
   so the `bedrock-agentcore-control` client is always current. `UPGRADE=1` forces a reinstall.
 - Docker with `buildx` (only for `./deploy.sh agent`, i.e. building the sample stub agent; skip it if
   you're bringing your own runtime. Apple silicon builds arm64 natively)

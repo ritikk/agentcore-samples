@@ -81,7 +81,7 @@ class CertificateBuilderTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         try:
-            from asn1crypto import x509
+            from asn1crypto import x509  # noqa: F401
             from cryptography.hazmat.primitives.asymmetric import rsa
         except ImportError:
             raise unittest.SkipTest("cryptography or asn1crypto not installed")

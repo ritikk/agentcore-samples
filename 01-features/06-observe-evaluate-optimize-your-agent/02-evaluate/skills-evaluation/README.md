@@ -66,7 +66,7 @@ A "not found" or refused load counts as not invoked, matching the SDK.
 
 ## Prerequisites
 
-- Python 3.10+
+- Python 3.13+
 - AWS CLI installed and configured with credentials for the target account and Region
 - Amazon Bedrock model access for `us.amazon.nova-lite-v1:0` (and, for `inner_loop_eval.py`, the Strands Evals default judge model `global.anthropic.claude-sonnet-4-6`)
 - Permissions for AgentCore Runtime and Evaluations, CloudWatch Logs queries, IAM role creation and

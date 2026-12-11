@@ -11,7 +11,7 @@ fields to output.* for temporal policy evaluation (e.g. output.account_id).
 
 import random
 import string
-from datetime import datetime
+from datetime import datetime, timezone
 
 from fastmcp import FastMCP
 
@@ -28,7 +28,7 @@ def _generate_id(prefix: str) -> str:
 
 
 def _timestamp() -> str:
-    return datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
+    return datetime.now(timezone.utc).replace(tzinfo=None).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 # ---------------------------------------------------------------------------

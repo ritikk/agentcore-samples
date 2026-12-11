@@ -93,7 +93,7 @@ Three runtimes: the SDK v2 server in its default stateless mode and in stateful 
 
 ## Prerequisites
 
-* Python 3.12 or later, and `pip install -r requirements.txt`
+* Python 3.13 or later, and `pip install -r requirements.txt`
 * AWS credentials, and a Region where AgentCore Runtime V2 is available, for example `export AWS_REGION=us-west-2`
 * Access to Amazon Bedrock AgentCore Runtime. Folder 02 also calls Claude Haiku 5.5 on Amazon Bedrock
 * AWS services used: AgentCore Runtime, IAM, S3, DynamoDB, Secrets Manager (02, 05), Cognito (04)

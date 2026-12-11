@@ -85,7 +85,7 @@ sees the final `200`.
 - **Funded wallet with delegated signing granted** — the instrument's wallet must hold testnet USDC
   ([faucet.circle.com](https://faucet.circle.com/)) and have delegated signing enabled (done in
   Tutorial 00). Without it, the 402 payment step fails.
-- **Python 3.10+** and AWS credentials configured (`aws sts get-caller-identity`).
+- **Python 3.13+** and AWS credentials configured (`aws sts get-caller-identity`).
 - **OpenAI GPT-5.5 access on Amazon Bedrock** for the optional OpenAI example. It defaults to
   `us-east-1` and uses AWS credentials, not an OpenAI API key.
 - **Python deps:**

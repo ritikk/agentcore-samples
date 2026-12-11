@@ -80,7 +80,7 @@ The web app has three columns:
 
 ## Prerequisites
 
-* Python 3.10+ and Node.js 18+
+* Python 3.13+ and Node.js 18+
 * AWS Command Line Interface (AWS CLI) with credentials, in an AWS Region where Amazon Bedrock AgentCore Harness is available (default `us-east-1`)
 * Model access to Anthropic Claude Haiku 4.5 in Amazon Bedrock
 * AWS SDK for Python (Boto3) 1.43.102 or later, because older versions don't have the `hooks` parameter (`start.sh` installs it in `venv/`)

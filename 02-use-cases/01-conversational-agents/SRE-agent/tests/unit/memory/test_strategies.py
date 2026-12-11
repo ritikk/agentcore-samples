@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timezone
 from unittest.mock import AsyncMock, Mock
 
 import pytest
@@ -150,7 +150,7 @@ class TestStrategyFunctions:
                     "preference_type": "escalation",
                     "preference_value": {"contact": "ops@company.com"},
                     "context": None,
-                    "timestamp": datetime.utcnow(),
+                    "timestamp": datetime.now(timezone.utc).replace(tzinfo=None),
                 }
             ]
         )

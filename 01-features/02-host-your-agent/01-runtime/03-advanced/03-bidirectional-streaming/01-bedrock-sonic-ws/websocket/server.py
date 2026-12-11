@@ -194,7 +194,7 @@ async def refresh_credentials_from_imds():
         except asyncio.CancelledError:
             logger.info("Credential refresh task cancelled")
             break
-        except Exception as e:
+        except Exception:
             logger.exception("Error in credential refresh task")
             # Retry in 5 minutes on error
             await asyncio.sleep(300)
@@ -433,11 +433,11 @@ async def websocket_endpoint(websocket: WebSocket):
                 if stream_manager and stream_manager.is_active:
                     logger.info("Bedrock stream was still active when WebSocket disconnected")
                 break
-            except Exception as e:
+            except Exception:
                 logger.exception("WebSocket error")
                 break
 
-    except Exception as e:
+    except Exception:
         logger.exception("WebSocket handler error")
         try:
             await websocket.send_json({"type": "error", "message": "WebSocket handler error"})
@@ -587,7 +587,7 @@ async def forward_responses(websocket: WebSocket, stream_manager):
                 logger.warning("Continuing to forward responses despite error")
     except asyncio.CancelledError:
         logger.debug("Forward responses task cancelled")
-    except Exception as e:
+    except Exception:
         logger.exception("Error forwarding responses")
     finally:
         logger.info("Forward responses task ended")

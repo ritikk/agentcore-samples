@@ -5,7 +5,6 @@ import types
 import importlib
 from unittest.mock import patch, MagicMock
 
-import pytest
 
 # Mock bedrock_agentcore before importing the sandbox app (not available locally).
 _mock_agentcore = types.ModuleType("bedrock_agentcore")
@@ -128,7 +127,6 @@ class TestHydrateValidation:
         # Regex must accept a well-formed github URL (we don't actually clone here — dir is
         # empty so it proceeds past validation; clone failure is a separate concern).
         app = self._sandbox(monkeypatch)
-        import re
         assert app._ALLOWED_GIT_HOST.match("https://github.com/onevcat/Rainbow.git")
         assert app._ALLOWED_GIT_HOST.match("https://gitlab.com/group/proj")
 

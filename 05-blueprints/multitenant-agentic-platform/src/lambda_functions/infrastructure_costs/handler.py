@@ -7,7 +7,7 @@ Only queries for tenants that currently exist in the aggregation table.
 
 import json
 import os
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 import boto3
 
 dynamodb = boto3.resource("dynamodb")
@@ -107,7 +107,7 @@ def query_infrastructure_costs(tenant_ids):
         return {}
 
     # Calculate time period (first day of current month to today)
-    today = datetime.utcnow()
+    today = datetime.now(timezone.utc).replace(tzinfo=None)
     start_date = today.replace(day=1).strftime("%Y-%m-%d")
     end_date = (today + timedelta(days=1)).strftime("%Y-%m-%d")  # End date is exclusive
 

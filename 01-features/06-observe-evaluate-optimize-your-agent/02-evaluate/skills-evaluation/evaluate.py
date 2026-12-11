@@ -22,7 +22,6 @@ Usage:
 
 import argparse
 import json
-import re
 import sys
 import time
 import uuid
@@ -548,7 +547,7 @@ def main() -> int:
     # AgentCore built-ins below. Fail fast with an install hint if its package is
     # missing rather than surfacing a bare ImportError mid-session.
     try:
-        import strands_evals
+        import strands_evals  # noqa: F401
     except ImportError:
         print(
             "ERROR: the SkillInvoked evaluator needs the strands-agents-evals package. "

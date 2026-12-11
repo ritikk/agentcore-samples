@@ -2,7 +2,6 @@
 
 Startup work (everything before app.run()) runs once, before the snapshot.
 """
-import json
 import secrets
 import time
 

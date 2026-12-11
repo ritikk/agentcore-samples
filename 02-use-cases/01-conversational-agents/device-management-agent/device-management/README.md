@@ -22,7 +22,7 @@ The Device Management Module is the core backend component that implements all d
 ## Prerequisites
 
 ### Required Software
-- **Python 3.10+**
+- **Python 3.13+**
 - **AWS CLI** (configured with appropriate permissions)
 - **Boto3** (AWS SDK for Python)
 

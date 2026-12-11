@@ -104,7 +104,7 @@ resource server (scope `agentcore-gateway/invoke`), and:
   Cognito user pools, and AgentCore gateways.
 - **AWS CLI v2 ≥ 2.35.0** (older versions lack the connector target shape) if you
   want to run the raw CLI equivalents.
-- Python 3.10+ and `boto3 >= 1.43.57` (`pip install -r requirements.txt`). Older
+- Python 3.13+ and `boto3 >= 1.43.57` (`pip install -r requirements.txt`). Older
   boto3 lacks the Web Answer `connector` gateway target and fails with a
   `ParamValidationError`. In a notebook, upgrade and **restart the kernel**.
 

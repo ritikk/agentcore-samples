@@ -1,7 +1,7 @@
 import json
 import logging
 import re
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
 from ..constants import SREConstants
@@ -200,7 +200,7 @@ class MemoryHookProvider:
         try:
             incident_id = (
                 state.get("incident_id")
-                or f"incident_{datetime.utcnow().strftime('%Y%m%d_%H%M%S')}"
+                or f"incident_{datetime.now(timezone.utc).replace(tzinfo=None).strftime('%Y%m%d_%H%M%S')}"
             )
 
             # Extract timeline from agent results
@@ -395,7 +395,7 @@ class MemoryHookProvider:
                             knowledge_data=knowledge_data,
                             confidence=float(confidence),
                             context=context,
-                            timestamp=datetime.utcnow(),  # Explicit timestamp when knowledge was extracted
+                            timestamp=datetime.now(timezone.utc).replace(tzinfo=None),  # Explicit timestamp when knowledge was extracted
                         )
 
                         # Save to memory using user_id as actor_id (not service_name)
@@ -443,7 +443,7 @@ class MemoryHookProvider:
         for agent, result in agent_results.items():
             timeline.append(
                 {
-                    "timestamp": datetime.utcnow().isoformat(),
+                    "timestamp": datetime.now(timezone.utc).replace(tzinfo=None).isoformat(),
                     "agent": agent,
                     "action": f"Executed {agent} agent",
                     "result_summary": str(result)[:200] + "..."

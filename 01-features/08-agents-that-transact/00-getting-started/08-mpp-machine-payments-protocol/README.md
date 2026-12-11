@@ -93,7 +93,7 @@ Agent (Strands + http_request tool)
 - **Funded Tempo wallet with delegated signing granted** -- the instrument's wallet must hold testnet
   pathUSD on Tempo and have delegated signing enabled (done in Tutorial 00). Without it, the 402
   payment step fails.
-- **Python 3.10+** and AWS credentials configured (`aws sts get-caller-identity`).
+- **Python 3.13+** and AWS credentials configured (`aws sts get-caller-identity`).
 - **MPP-enabled SDK** -- MPP support requires `bedrock-agentcore >= 1.20.0`. The
   `AgentCorePaymentsPlugin` auto-detects MPP `WWW-Authenticate: Payment` 402 challenges
   natively (no extra code beyond `buyer_pays_gas_fees` on the plugin config):

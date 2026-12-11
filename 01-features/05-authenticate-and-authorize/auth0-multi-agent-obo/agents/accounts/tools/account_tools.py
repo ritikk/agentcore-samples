@@ -11,7 +11,7 @@ each exchanged token only reveals account types matching its scopes.
 
 import json
 import logging
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional, Set
 
 logger = logging.getLogger(__name__)
@@ -356,7 +356,7 @@ def get_accounts(
         "action": "list_accounts",
         "customer_id": customer_id,
         "user_id": user_id,
-        "timestamp": datetime.utcnow().isoformat(),
+        "timestamp": datetime.now(timezone.utc).replace(tzinfo=None).isoformat(),
         "authorized": True,
         "reason": "Customer requesting own accounts",
     }
@@ -392,7 +392,7 @@ def get_accounts(
         "customer_id": customer_id,
         "accounts": account_summaries,
         "total_accounts": len(account_summaries),
-        "timestamp": datetime.utcnow().isoformat(),
+        "timestamp": datetime.now(timezone.utc).replace(tzinfo=None).isoformat(),
     }
 
     if include_auth_details:
@@ -434,7 +434,7 @@ def get_account_balance(
         "customer_id": customer_id,
         "user_id": user_id,
         "account_number": account_number,
-        "timestamp": datetime.utcnow().isoformat(),
+        "timestamp": datetime.now(timezone.utc).replace(tzinfo=None).isoformat(),
         **auth_result,
     }
 
@@ -472,7 +472,7 @@ def get_account_balance(
         "current_balance": account["balance"],
         "available_balance": account["available_balance"],
         "pending_transactions": account.get("pending_transactions", 0.00),
-        "as_of_date": datetime.utcnow().isoformat(),
+        "as_of_date": datetime.now(timezone.utc).replace(tzinfo=None).isoformat(),
     }
 
     # Add type-specific balance info
@@ -526,7 +526,7 @@ def get_account_details(
         "customer_id": customer_id,
         "user_id": user_id,
         "account_number": account_number,
-        "timestamp": datetime.utcnow().isoformat(),
+        "timestamp": datetime.now(timezone.utc).replace(tzinfo=None).isoformat(),
         **auth_result,
     }
 
@@ -565,7 +565,7 @@ def get_account_details(
             "primary_owner": customer_id,
             "access_level": auth_result["access_level"],
         },
-        "timestamp": datetime.utcnow().isoformat(),
+        "timestamp": datetime.now(timezone.utc).replace(tzinfo=None).isoformat(),
     }
 
     if include_auth_details:
@@ -596,6 +596,6 @@ def check_account_access(customer_id: str, account_number: str, user_id: Optiona
         "customer_id": customer_id,
         "account_number": account_number,
         "user_id": user_id,
-        "timestamp": datetime.utcnow().isoformat(),
+        "timestamp": datetime.now(timezone.utc).replace(tzinfo=None).isoformat(),
         **auth_result,
     }

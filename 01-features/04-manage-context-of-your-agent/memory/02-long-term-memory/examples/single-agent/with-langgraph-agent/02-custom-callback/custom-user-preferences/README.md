@@ -35,7 +35,7 @@ run instead, and the "the model doesn't know your preferences yet" narrative wou
 
 ## Prerequisites
 
-- Python 3.10+
+- Python 3.13+
 - AWS account with AgentCore Memory permissions and an IAM execution role
 - Access to Amazon Bedrock models
 

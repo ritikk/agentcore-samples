@@ -149,7 +149,7 @@ nothing at runtime.
 
 ## Prerequisites
 
-- Python 3.10 or later
+- Python 3.13 or later
 - AWS CLI v2 configured with credentials that can call
   `bedrock-agentcore-control`, `bedrock-agentcore`, `kms`, and `sts`
 - `pip install -r <flavor>/requirements.txt`

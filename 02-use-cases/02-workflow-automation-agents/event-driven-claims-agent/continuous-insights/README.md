@@ -21,7 +21,7 @@ Steps 9 and 10 archive and restore Insights and remove what you created.
 | **Agent deployment** | 20 to 30 minutes |
 | **Sending 100 claims** | About 2 to 3 minutes for each round, with 20 claims in flight |
 | **First Insights** | After about 20 failed sessions are evaluated. In our run, 12 minutes after the first claim. |
-| **Language** | Python 3.12 or later |
+| **Language** | Python 3.13 or later |
 
 This folder sits inside the [Event-Driven Claims Agent](../README.md) sample, which you deploy first. It holds the scripts, documents, and a reference patch for the loop around the claims agent.
 
@@ -60,7 +60,7 @@ An insurance company runs a claims agent. A Claims Processor agent decides each 
 | Model access | Anthropic Claude Sonnet 4.6 (`global.anthropic.claude-sonnet-4-6`, the Claims Processor) and Claude Haiku 4.5 (`us.anthropic.claude-haiku-4-5-20251001-v1:0`, the Validation Agent), enabled in Amazon Bedrock in `us-east-1`. |
 | Permissions | Permission to create IAM roles and policies, call `bedrock-agentcore-control` and `bedrock-agentcore`, invoke the runtime, and query CloudWatch Logs. Administrator access in a sandbox account is the simplest option. |
 | CloudWatch Transaction Search | Turned on in the account. Check with `aws xray get-trace-segment-destination --region us-east-1`. The output shows `"Status": "ACTIVE"`. To turn it on, run the claims agent's `scripts/enable_observability.py` or follow [Transaction Search](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Transaction-Search.html). Transaction Search is an account-wide setting that bills per ingested span. |
-| Tools | Python 3.12 or later, `pip`, `git`, AWS CLI 2.41.0 or later (for the optional CLI commands), and AWS credentials for the sandbox account in your environment. `pip install -r requirements.txt` installs boto3 1.44.5 or later, which has the Agent Insight operations. |
+| Tools | Python 3.13 or later, `pip`, `git`, AWS CLI 2.41.0 or later (for the optional CLI commands), and AWS credentials for the sandbox account in your environment. `pip install -r requirements.txt` installs boto3 1.44.5 or later, which has the Agent Insight operations. |
 | An AI coding assistant | Any assistant that edits files in a folder, such as Kiro or Claude Code. Step 6 uses one. |
 
 ## Walkthrough

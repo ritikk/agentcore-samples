@@ -3,7 +3,6 @@
 The sandbox depends on bedrock_agentcore which isn't available locally,
 so we mock it before importing.
 """
-import json
 import os
 import sys
 import time

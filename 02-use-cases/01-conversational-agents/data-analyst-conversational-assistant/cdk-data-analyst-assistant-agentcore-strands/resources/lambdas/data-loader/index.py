@@ -24,7 +24,6 @@ s3_client = boto3.client("s3")
 def handler(event, context):
     """CloudFormation Custom Resource handler."""
     request_type = event.get("RequestType", "")
-    response_url = event.get("ResponseURL", "")
 
     try:
         if request_type in ("Create", "Update"):

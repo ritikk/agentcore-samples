@@ -31,11 +31,11 @@ from botocore.config import Config
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 try:
-    from shared.validation import validate_ticket_id, ValidationError
+    from shared.validation import validate_ticket_id
     from shared import memory as mem
 except ImportError:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-    from shared.validation import validate_ticket_id, ValidationError
+    from shared.validation import validate_ticket_id
     from shared import memory as mem
 
 from aws_durable_execution_sdk_python.context import DurableContext

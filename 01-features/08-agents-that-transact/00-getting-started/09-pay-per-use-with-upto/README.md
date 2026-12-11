@@ -247,7 +247,7 @@ maximum `uint256` value as a string grants an unlimited allowance instead.
 - **USDC on Base mainnet** above the seller's declared ceiling. There is no mainnet faucet, so transfer
   USDC to the wallet address (`manager.get_payment_instrument(...)` returns it).
 - **A few cents of ETH on Base mainnet** for the one-time Permit2 approval.
-- **Python 3.10+** and AWS credentials configured (`aws sts get-caller-identity`).
+- **Python 3.13+** and AWS credentials configured (`aws sts get-caller-identity`).
 - **Python dependencies** — `upto` needs `bedrock-agentcore>=1.22.0`, the release that adds the plugin's
   `permit2_allowance_limit` field:
   ```bash

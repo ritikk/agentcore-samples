@@ -191,7 +191,7 @@ if args.generate_traces:
             status_tag = "OK "  # pylint: disable=invalid-name
         # tally any invoke failure (network, throttling, or agent-side) without aborting the
         # batch; these are informational counts, not crashes.
-        except Exception as e:  # noqa: BLE001  # pylint: disable=broad-exception-caught
+        except Exception:  # noqa: BLE001  # pylint: disable=broad-exception-caught
             error_count += 1
             status_tag = "ERR"  # pylint: disable=invalid-name
 

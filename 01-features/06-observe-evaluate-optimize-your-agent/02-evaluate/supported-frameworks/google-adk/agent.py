@@ -22,7 +22,6 @@ Instrumentation:
   requirements.txt and deploy to AgentCore Runtime.
 """
 
-import json
 import logging
 import os
 import sys

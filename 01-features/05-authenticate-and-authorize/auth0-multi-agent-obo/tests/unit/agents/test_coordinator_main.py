@@ -12,7 +12,7 @@ import pytest
 import sys
 import os
 from unittest.mock import patch, MagicMock, AsyncMock
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 # Add agents directory to path for imports
 sys.path.insert(
@@ -22,7 +22,7 @@ sys.path.insert(
 
 # Check if bedrock_agentcore SDK is available
 try:
-    import bedrock_agentcore.runtime
+    import bedrock_agentcore.runtime  # noqa: F401
 
     HAS_AGENTCORE_SDK = True
 except ImportError:
@@ -62,7 +62,7 @@ class TestExtractUserContext:
             "sub": "auth0|token-user",
             "email": "token@example.com",
             "https://agentcore.example.com/customer_id": "CUST-TOKEN",
-            "exp": int((datetime.utcnow() + timedelta(hours=1)).timestamp()),
+            "exp": int((datetime.now(timezone.utc).replace(tzinfo=None) + timedelta(hours=1)).timestamp()),
             "iss": "https://issuer",
         }
         token = jwt.encode(payload_data, "secret", algorithm="HS256")
@@ -108,7 +108,7 @@ class TestExtractUserContextPermissionsVsScope:
         payload_data = {
             "sub": "auth0|rbac-user",
             "email": "rbac@example.com",
-            "exp": int((datetime.utcnow() + timedelta(hours=1)).timestamp()),
+            "exp": int((datetime.now(timezone.utc).replace(tzinfo=None) + timedelta(hours=1)).timestamp()),
             "iss": "https://your-tenant.auth0.com/",
             # scope has ALL scopes (client-level)
             "scope": (
@@ -149,7 +149,7 @@ class TestExtractUserContextPermissionsVsScope:
         payload_data = {
             "sub": "okta|non-auth0-user",
             "email": "okta@example.com",
-            "exp": int((datetime.utcnow() + timedelta(hours=1)).timestamp()),
+            "exp": int((datetime.now(timezone.utc).replace(tzinfo=None) + timedelta(hours=1)).timestamp()),
             "iss": "https://okta.example.com/",
             # Only scope, no permissions claim (non-Auth0 IdP)
             "scope": "openid profile email accounts:savings:read",
@@ -171,7 +171,7 @@ class TestExtractUserContextPermissionsVsScope:
         payload_data = {
             "sub": "auth0|empty-perms-user",
             "email": "empty@example.com",
-            "exp": int((datetime.utcnow() + timedelta(hours=1)).timestamp()),
+            "exp": int((datetime.now(timezone.utc).replace(tzinfo=None) + timedelta(hours=1)).timestamp()),
             "iss": "https://your-tenant.auth0.com/",
             "scope": "openid profile email accounts:savings:read",
             "permissions": [],  # Empty list
@@ -201,7 +201,7 @@ class TestExtractUserContextPermissionsVsScope:
         payload_data = {
             "sub": "auth0|list-perms-user",
             "email": "list@example.com",
-            "exp": int((datetime.utcnow() + timedelta(hours=1)).timestamp()),
+            "exp": int((datetime.now(timezone.utc).replace(tzinfo=None) + timedelta(hours=1)).timestamp()),
             "iss": "https://your-tenant.auth0.com/",
             "scope": "openid profile email everything:read",
             "permissions": expected_permissions,
@@ -402,7 +402,7 @@ class TestDecodeJwtClaims:
 
         payload = {
             "sub": "auth0|123456",
-            "exp": int((datetime.utcnow() + timedelta(hours=1)).timestamp()),
+            "exp": int((datetime.now(timezone.utc).replace(tzinfo=None) + timedelta(hours=1)).timestamp()),
         }
         token = jwt.encode(payload, "secret", algorithm="HS256")
 

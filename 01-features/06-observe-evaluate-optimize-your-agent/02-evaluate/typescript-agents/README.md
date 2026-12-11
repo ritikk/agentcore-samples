@@ -98,7 +98,7 @@ AgentCore Runtime  ────────────────────�
 ### Prerequisites
 
 - Docker (with `buildx` and `linux/arm64` support; Colima or Docker Desktop)
-- Python 3.10+
+- Python 3.13+
 - AWS credentials with permissions for ECR, IAM, Bedrock, CloudWatch Logs, and AgentCore
 - Access to `us.amazon.nova-lite-v1:0` (agent) and `us.amazon.nova-pro-v1:0` (custom judges)
 

@@ -36,7 +36,7 @@ INSTRUMENT_ID = os.environ["INSTRUMENT_ID"]
 
 print(f"  Manager: {PAYMENT_MANAGER_ARN}")
 print(f"  Instrument: {INSTRUMENT_ID}")
-print(f"  Network: Tempo MAINNET (chain 4217)\n")
+print("  Network: Tempo MAINNET (chain 4217)\n")
 
 # -- Opt-in ------------------------------------------------------------------
 print("=" * 60)

@@ -195,7 +195,7 @@ class TestPreservationCdkArnString:
         the `f` prefix (since no placeholders exist).
         """
         # With f-prefix (current unfixed code)
-        arn_with_f = f"arn:aws:events:*:*:rule/DO-NOT-DELETE-S3-Files*"
+        arn_with_f = "arn:aws:events:*:*:rule/DO-NOT-DELETE-S3-Files*"
         # Without f-prefix (what the fix will produce)
         arn_without_f = "arn:aws:events:*:*:rule/DO-NOT-DELETE-S3-Files*"
 
@@ -216,5 +216,5 @@ class TestPreservationCdkArnString:
         """
         expected = "arn:aws:events:*:*:rule/DO-NOT-DELETE-S3-Files*"
         # Simulate the f-string evaluation (no placeholders means same value)
-        arn_with_f = f"arn:aws:events:*:*:rule/DO-NOT-DELETE-S3-Files*"
+        arn_with_f = "arn:aws:events:*:*:rule/DO-NOT-DELETE-S3-Files*"
         assert arn_with_f == expected

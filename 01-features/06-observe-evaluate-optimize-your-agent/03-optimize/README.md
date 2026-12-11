@@ -54,7 +54,7 @@ bundles, or A/B testing.
   - `logs:GetLogEvents`, `FilterLogEvents`, `StartQuery`, `GetQueryResults` on `runtimes/*` log groups
   - `iam:CreateRole`, `AttachRolePolicy`, `PassRole` to create the execution role for the A/B test
   - `bedrock:InvokeModel`, `s3:*`, `ecr:*`, `xray:*`
-- Python 3.10+
+- Python 3.13+
 - Node.js 20+ and AgentCore CLI 1.1.0 or later (`npm install -g @aws/agentcore`)
 - Access to Amazon Bedrock models (Nova Lite) in your region
 

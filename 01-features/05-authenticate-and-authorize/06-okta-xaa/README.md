@@ -163,7 +163,7 @@ Okta-xaa/
 
 ## Prerequisites
 
-- Python 3.11+
+- Python 3.13+
 - An Okta tenant with **Cross App Access** / **Okta for AI Agents** enabled (Workforce
   Identity). If Leg 1 rejects `requested_token_type`, this is what is missing — ask Okta
   which subscription or feature flag your tenant needs, rather than hunting for a toggle.
@@ -386,7 +386,7 @@ Mangum). Package with **Linux** wheels and deploy:
 ```bash
 cd resource-app
 mkdir -p build && pip3 install --platform manylinux2014_x86_64 --only-binary=:all: \
-  --python-version 3.12 --target build fastapi mangum "pyjwt[crypto]" pydantic python-dotenv
+  --python-version 3.13 --target build fastapi mangum "pyjwt[crypto]" pydantic python-dotenv
 cp main.py lambda_handler.py build/ && (cd build && zip -qr ../function.zip .)
 # Create (or reuse) an execution role first, and remember its name -- scripts/cleanup.py
 # needs it as LAMBDA_ROLE_NAME, and there is no canonical default:

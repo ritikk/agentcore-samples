@@ -8,14 +8,12 @@ import sys
 import time
 from pathlib import Path
 
-import boto3
 from botocore.config import Config
 from botocore.exceptions import ParamValidationError
 
 sys.path.insert(0, str(Path(__file__).parent.parent.parent.parent))
 from utils.client import get_agentcore_control_client, get_agentcore_client
 
-from resources import REGION
 
 NODE_CONTAINER = "public.ecr.aws/docker/library/node:slim"
 MODEL_ID = "global.anthropic.claude-haiku-4-5-20251001-v1:0"

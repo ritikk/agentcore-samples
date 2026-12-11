@@ -35,7 +35,6 @@ import os
 import tempfile
 import threading
 from contextlib import asynccontextmanager
-from typing import Optional
 
 import uvicorn
 from boto3.session import Session

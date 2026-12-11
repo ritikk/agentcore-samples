@@ -21,7 +21,7 @@ Create and deploy a basic MCP server with tools to AgentCore runtime. Once deplo
 
 ## Prerequisites
 
-See the [Prerequisites in the runtime README](../../README.md) — Python 3.12+, `uv` on PATH (for building arm64 packages), AWS credentials, and `boto3`. `deploy.py` also shells out to `zip`.
+See the [Prerequisites in the runtime README](../../README.md) — Python 3.13+, `uv` on PATH (for building arm64 packages), AWS credentials, and `boto3`. `deploy.py` also shells out to `zip`.
 
 AgentCore is regional and there is no default region, so set one:
 

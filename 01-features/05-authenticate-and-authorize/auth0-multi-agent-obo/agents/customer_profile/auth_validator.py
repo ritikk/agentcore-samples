@@ -12,7 +12,7 @@ with attenuated scopes -- only profile:* scopes should be present).
 import json
 import logging
 from typing import Any, Dict
-from datetime import datetime
+from datetime import datetime, timezone
 
 logger = logging.getLogger(__name__)
 
@@ -269,5 +269,5 @@ def get_audit_context(claims: Dict[str, Any]) -> Dict[str, Any]:
         "customer_id": claims.get(f"{claims_namespace}customer_id") or claims.get("customer_id"),
         "sub": claims.get("sub"),
         "email": claims.get("email"),
-        "timestamp": datetime.utcnow().isoformat(),
+        "timestamp": datetime.now(timezone.utc).replace(tzinfo=None).isoformat(),
     }

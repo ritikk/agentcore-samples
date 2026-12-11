@@ -14,7 +14,6 @@ selected SHALL return zero violations (exit code 0).
 import subprocess
 import os
 
-import pytest
 from hypothesis import given, settings, HealthCheck
 from hypothesis import strategies as st
 

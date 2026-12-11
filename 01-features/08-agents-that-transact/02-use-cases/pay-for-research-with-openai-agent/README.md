@@ -60,7 +60,7 @@ access token from AgentCore Identity through `GetResourcePaymentToken`.
 
 ## Prerequisites and security
 
-- Python 3.10+ and AWS CLI v2.
+- Python 3.13+ and AWS CLI v2.
 - An AWS execution profile with access to the configured OpenAI model on Bedrock.
 - For paid research, a payment manager, a configured connector, and an active,
   funded, delegated testnet wallet. Complete the
@@ -152,7 +152,7 @@ From the repository root:
 
 ```bash
 cd 01-features/08-agents-that-transact/02-use-cases/pay-for-research-with-openai-agent
-python3.12 -m venv .venv
+python3.13 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 cp .env.sample .env

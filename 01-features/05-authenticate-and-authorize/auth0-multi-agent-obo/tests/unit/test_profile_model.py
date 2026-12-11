@@ -8,7 +8,7 @@ authentication and JWT-based authorization patterns.
 """
 
 import json
-from datetime import datetime
+from datetime import datetime, timezone
 
 
 class TestCustomerProfileModel:
@@ -69,7 +69,7 @@ class TestCustomerProfileOperations:
 
         # Update email
         profile["email"] = "newemail@example.com"
-        profile["last_updated"] = datetime.utcnow().isoformat() + "Z"
+        profile["last_updated"] = datetime.now(timezone.utc).replace(tzinfo=None).isoformat() + "Z"
 
         assert profile["email"] == "newemail@example.com"
         assert profile["last_updated"] != original_updated

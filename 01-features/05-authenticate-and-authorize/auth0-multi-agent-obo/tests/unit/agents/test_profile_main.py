@@ -21,7 +21,7 @@ sys.path.insert(
 
 # Check if bedrock_agentcore SDK is available
 try:
-    import bedrock_agentcore.runtime
+    import bedrock_agentcore.runtime  # noqa: F401
 
     HAS_AGENTCORE_SDK = True
 except ImportError:

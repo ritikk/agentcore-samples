@@ -413,9 +413,9 @@ async def create_multi_agent_system(
             logger.info(f"MCP tools loaded: {len(mcp_tools)}")
             if should_show_debug_traces():
                 print(f"\nMCP tools loaded: {len(mcp_tools)}")
-                for tool in mcp_tools:
-                    tool_name = getattr(tool, "name", "unknown")
-                    tool_desc = getattr(tool, "description", "No description")
+                for mcp_tool in mcp_tools:
+                    tool_name = getattr(mcp_tool, "name", "unknown")
+                    tool_desc = getattr(mcp_tool, "description", "No description")
                     print(f"  - {tool_name}: {tool_desc[:80]}...")
                     logger.info(f"  - {tool_name}: {tool_desc[:80]}...")
 
@@ -496,13 +496,13 @@ async def create_multi_agent_system(
     # Log detailed memory tool information
     if memory_tools:
         logger.info("Memory tools details:")
-        for tool in memory_tools:
-            logger.info(f"    Tool: {getattr(tool, 'name', 'unknown')}")
+        for agent_tool in memory_tools:
+            logger.info(f"    Tool: {getattr(agent_tool, 'name', 'unknown')}")
             logger.info(
-                f"      Description: {getattr(tool, 'description', 'No description')}"
+                f"      Description: {getattr(agent_tool, 'description', 'No description')}"
             )
             # Log args schema details
-            args_schema = getattr(tool, "args_schema", None)
+            args_schema = getattr(agent_tool, "args_schema", None)
             if args_schema:
                 logger.info(f"      Args schema: {args_schema.__name__}")
                 # Handle both Pydantic v1 and v2
@@ -543,14 +543,14 @@ async def create_multi_agent_system(
             else:
                 logger.info("      Args schema: No schema")
             # Log additional attributes if present
-            if hasattr(tool, "memory_client"):
+            if hasattr(agent_tool, "memory_client"):
                 logger.info("      Has memory_client: Yes")
-            logger.info(f"      Tool class: {tool.__class__.__name__}")
+            logger.info(f"      Tool class: {agent_tool.__class__.__name__}")
 
     logger.info("All tool names:")
-    for tool in all_tools:
-        tool_name = getattr(tool, "name", "unknown")
-        tool_description = getattr(tool, "description", "No description")
+    for agent_tool in all_tools:
+        tool_name = getattr(agent_tool, "name", "unknown")
+        tool_description = getattr(agent_tool, "description", "No description")
         # Extract just the first line of description for cleaner logging
         description_first_line = (
             tool_description.split("\n")[0].strip()
@@ -562,15 +562,15 @@ async def create_multi_agent_system(
     logger.info(f"Additional local tools: {len(local_tools)}")
     if should_show_debug_traces():
         print(f"\nAdditional local tools: {len(local_tools)}")
-        for tool in local_tools:
+        for agent_tool in local_tools:
             # Extract just the first line of description
             description = (
-                tool.description.split("\n")[0].strip()
-                if tool.description
+                agent_tool.description.split("\n")[0].strip()
+                if agent_tool.description
                 else "No description"
             )
-            print(f"  - {tool.name}: {description}")
-            logger.info(f"  - {tool.name}: {description}")
+            print(f"  - {agent_tool.name}: {description}")
+            logger.info(f"  - {agent_tool.name}: {description}")
 
     # Build the multi-agent graph
     graph = build_multi_agent_graph(

@@ -35,7 +35,6 @@ from pathlib import Path
 import boto3
 
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
-from utils.client import get_agentcore_client
 
 # -- CLI -----------------------------------------------------------------------
 parser = argparse.ArgumentParser(
@@ -276,7 +275,7 @@ def main():
     print("  2. Update backend/agent.py SYSTEM_PROMPT with the recommendation")
     print("  3. Restart the app and compare agent behavior")
     print("  4. Run a batch evaluation to measure improvement")
-    print(f"\n  View in console: Bedrock AgentCore > Optimizations > Recommendations")
+    print("\n  View in console: Bedrock AgentCore > Optimizations > Recommendations")
     print("=" * 65)
 
 

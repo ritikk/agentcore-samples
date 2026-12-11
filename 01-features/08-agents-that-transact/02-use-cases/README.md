@@ -92,7 +92,7 @@ Pay for API:
 
 ```bash
 cd pay-for-api-agent
-python3.12 -m venv .venv && source .venv/bin/activate
+python3.13 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp env-sample.txt .env                 # fill in values
 bash test/integration/setup-roles.sh   # once per account
@@ -104,7 +104,7 @@ Pay for Secure Data (x402):
 
 ```bash
 cd pay-for-x402-secure-data
-python3.12 -m venv .venv && source .venv/bin/activate
+python3.13 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp env-sample.txt .env                 # fill in Coinbase CDP creds, INSTRUMENT_EMAIL, CONFIRM_AWS_ACCOUNT_ID
 bash test/integration/setup-roles.sh   # once per account
@@ -116,7 +116,7 @@ Pay for Research with an OpenAI Agent:
 
 ```bash
 cd pay-for-research-with-openai-agent
-python3.12 -m venv .venv && source .venv/bin/activate
+python3.13 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.sample .env
 python create_payment_session.py --budget 0.01 --expiry-minutes 15

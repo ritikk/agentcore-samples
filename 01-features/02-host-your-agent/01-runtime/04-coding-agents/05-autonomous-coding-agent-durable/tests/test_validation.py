@@ -6,8 +6,6 @@ from shared.validation import (
     validate_ticket_id,
     validate_path_within_base,
     ValidationError,
-    TICKET_ID_PATTERN,
-    MAX_TICKET_ID_LENGTH,
 )
 
 

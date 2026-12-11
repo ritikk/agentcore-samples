@@ -2,7 +2,7 @@ import io
 import json
 import os
 import time
-from datetime import datetime
+from datetime import datetime, timezone
 
 import boto3
 from botocore.exceptions import ClientError
@@ -140,7 +140,7 @@ Return only valid JSON without any markdown formatting or additional text."""
         feedback_data = {
             "session_id": session_id,
             "candidate_name": transcript_data["candidate_name"],
-            "evaluation_timestamp": datetime.utcnow().isoformat(),
+            "evaluation_timestamp": datetime.now(timezone.utc).replace(tzinfo=None).isoformat(),
             "transcript_summary": {
                 "start_time": transcript_data["start_time"],
                 "end_time": transcript_data["end_time"],
@@ -325,7 +325,7 @@ Return only valid JSON without any markdown formatting or additional text."""
             pdf.cell(
                 0,
                 5,
-                f"Generated on {datetime.utcnow().strftime('%Y-%m-%d %H:%M:%S')} UTC",
+                f"Generated on {datetime.now(timezone.utc).replace(tzinfo=None).strftime('%Y-%m-%d %H:%M:%S')} UTC",
                 0,
                 1,
                 "C",

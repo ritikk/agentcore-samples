@@ -7,7 +7,7 @@ Tests CRUD operations for simplified customer profiles.
 """
 
 import pytest
-from datetime import datetime
+from datetime import datetime, timezone
 
 
 class TestProfileServiceGet:
@@ -73,7 +73,7 @@ class TestProfileServiceUpdate:
             "Attributes": {
                 "customer_id": "CUST-12345",
                 "email": "newemail@example.com",
-                "last_updated": datetime.utcnow().isoformat() + "Z",
+                "last_updated": datetime.now(timezone.utc).replace(tzinfo=None).isoformat() + "Z",
             }
         }
 
@@ -82,7 +82,7 @@ class TestProfileServiceUpdate:
             UpdateExpression="SET email = :email, last_updated = :updated",
             ExpressionAttributeValues={
                 ":email": "newemail@example.com",
-                ":updated": datetime.utcnow().isoformat() + "Z",
+                ":updated": datetime.now(timezone.utc).replace(tzinfo=None).isoformat() + "Z",
             },
             ReturnValues="ALL_NEW",
         )

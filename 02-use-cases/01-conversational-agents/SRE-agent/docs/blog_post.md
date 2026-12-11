@@ -169,7 +169,7 @@ Key Points:
 
 To implement this solution, you need the following:
 
-* **Python 3.12 or later** with the `uv` package manager for Python dependency management
+* **Python 3.13 or later** with the `uv` package manager for Python dependency management
 * **AWS account** with appropriate permissions to create resources
 * **EC2 instance** (recommended: `t3.xlarge` or larger) for hosting the demo backend servers and as the development machine for building this solution
 * **SSL certificates** for HTTPS endpoints (required by Amazon Bedrock AgentCore Gateway)

@@ -6,7 +6,7 @@ Updated: 2025-08-02 - Added optimized system prompt with python_repl and shell t
 
 import json
 import logging
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Dict, Any, Optional
 
 # Import Strands components at module level
@@ -90,13 +90,13 @@ def handle_hello_world(event: Dict[str, Any]) -> Dict[str, Any]:
         "success": True,
         "result": message,
         "tool": "hello_world",
-        "timestamp": datetime.utcnow().isoformat() + "Z",
+        "timestamp": datetime.now(timezone.utc).replace(tzinfo=None).isoformat() + "Z",
     }
 
 
 def handle_get_time(event: Dict[str, Any]) -> Dict[str, Any]:
     """Handle get_time tool."""
-    current_time = datetime.utcnow().isoformat() + "Z"
+    current_time = datetime.now(timezone.utc).replace(tzinfo=None).isoformat() + "Z"
 
     return {
         "success": True,
@@ -115,7 +115,7 @@ def handle_aws_service_tool(tool_name: str, event: Dict[str, Any]) -> Dict[str, 
             "success": False,
             "error": f"Strands modules not available for {tool_name}. Please check Lambda dependencies.",
             "tool": tool_name,
-            "timestamp": datetime.utcnow().isoformat() + "Z",
+            "timestamp": datetime.now(timezone.utc).replace(tzinfo=None).isoformat() + "Z",
         }
 
     try:
@@ -126,7 +126,7 @@ def handle_aws_service_tool(tool_name: str, event: Dict[str, Any]) -> Dict[str, 
                 "success": False,
                 "error": f"Missing required 'query' parameter for {tool_name}",
                 "tool": tool_name,
-                "timestamp": datetime.utcnow().isoformat() + "Z",
+                "timestamp": datetime.now(timezone.utc).replace(tzinfo=None).isoformat() + "Z",
             }
 
         logger.info(f"Initializing Strands Agent for: {tool_name}")
@@ -170,7 +170,7 @@ def handle_aws_service_tool(tool_name: str, event: Dict[str, Any]) -> Dict[str, 
                 "success": False,
                 "error": f"Missing required 'query' parameter for {tool_name}",
                 "tool": tool_name,
-                "timestamp": datetime.utcnow().isoformat() + "Z",
+                "timestamp": datetime.now(timezone.utc).replace(tzinfo=None).isoformat() + "Z",
             }
 
         # Build a simple, direct query (removed complex service context to prevent over-execution)
@@ -203,7 +203,7 @@ def handle_aws_service_tool(tool_name: str, event: Dict[str, Any]) -> Dict[str, 
         #     'tool': tool_name,
         #     'service': tool_name.replace('_read_operations', '').replace('_', '-'),
         #     'user_query': user_query,
-        #     'timestamp': datetime.utcnow().isoformat() + 'Z'
+        #     'timestamp': datetime.now(timezone.utc).replace(tzinfo=None).isoformat() + 'Z'
         # }
 
     except Exception as e:
@@ -213,7 +213,7 @@ def handle_aws_service_tool(tool_name: str, event: Dict[str, Any]) -> Dict[str, 
             "error": f"AWS Service Tool Error: {str(e)}",
             "tool": tool_name,
             "service": tool_name.replace("_read_operations", "").replace("_", "-"),
-            "timestamp": datetime.utcnow().isoformat() + "Z",
+            "timestamp": datetime.now(timezone.utc).replace(tzinfo=None).isoformat() + "Z",
         }
 
 
@@ -237,7 +237,7 @@ def lambda_handler(event, context):
                 "success": False,
                 "error": "Unable to determine tool name from context or event",
                 "available_tools": ALL_TOOLS,
-                "timestamp": datetime.utcnow().isoformat() + "Z",
+                "timestamp": datetime.now(timezone.utc).replace(tzinfo=None).isoformat() + "Z",
             }
 
         # Route to appropriate handler
@@ -259,7 +259,7 @@ def lambda_handler(event, context):
                 "total_tools": len(ALL_TOOLS),
                 "categories": {"basic": BASIC_TOOLS, "aws_services": AWS_SERVICE_TOOLS},
                 "tool": tool_name,
-                "timestamp": datetime.utcnow().isoformat() + "Z",
+                "timestamp": datetime.now(timezone.utc).replace(tzinfo=None).isoformat() + "Z",
             }
 
     except Exception as e:
@@ -267,7 +267,7 @@ def lambda_handler(event, context):
         return {
             "success": False,
             "error": f"Internal error: {str(e)}",
-            "timestamp": datetime.utcnow().isoformat() + "Z",
+            "timestamp": datetime.now(timezone.utc).replace(tzinfo=None).isoformat() + "Z",
         }
 
     finally:

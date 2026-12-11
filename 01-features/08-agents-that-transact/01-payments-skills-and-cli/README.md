@@ -41,7 +41,7 @@ permissions), complete these in a normal terminal first.
 | Supported region | See [AgentCore supported regions](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-regions.html) (payments row) |
 | Node.js 20+ | `node --version` |
 | AgentCore CLI >= 0.20 | `npm install -g @aws/agentcore@0.30.0` (npm, **not** pip) |
-| Python 3.10+ | `python3 --version` (macOS/Linux) or `python --version` (Windows) |
+| Python 3.13+ | `python3 --version` (macOS/Linux) or `python --version` (Windows) |
 
 **Verify the CLI.** `agentcore --version` must print a version (e.g. `0.22.0`).
 If it prints a `Usage: agentcore [OPTIONS] COMMAND ...` help screen, the older

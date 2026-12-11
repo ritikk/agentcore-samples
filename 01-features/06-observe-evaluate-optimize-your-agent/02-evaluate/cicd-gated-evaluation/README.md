@@ -94,7 +94,7 @@ an intervention.
 ## Prerequisites
 
 - AWS account with Bedrock AgentCore access
-- Python 3.12+
+- Python 3.13+
 - Node.js 20+ and the AWS CDK CLI (`npm install -g aws-cdk`) — the CLI is a Node package and is
   *not* installed by `pip install .`, which only provides the Python `aws-cdk-lib` used by `app.py`
 - CDK bootstrapped in `ap-southeast-2` (`cdk bootstrap aws://<account-id>/ap-southeast-2`) — the
