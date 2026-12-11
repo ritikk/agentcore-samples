@@ -42,7 +42,7 @@ Resources:
     Type: AWS::Lambda::Function
     Properties:
       FunctionName: !Sub '${StackName}-authorizer'
-      Runtime: python3.11
+      Runtime: python3.13
       Handler: authorizer.handler
       Role: !GetAtt AuthorizerExecutionRole.Arn
       Code: lambdas/authorizer/
@@ -117,7 +117,7 @@ Resources:
     Type: AWS::Lambda::Function
     Properties:
       FunctionName: !Sub '${StackName}-get-mode'
-      Runtime: python3.11
+      Runtime: python3.13
       Handler: get_mode.handler
       Role: !GetAtt LambdaExecutionRole.Arn
       Code: lambdas/get_mode/
@@ -131,7 +131,7 @@ Resources:
     Type: AWS::Lambda::Function
     Properties:
       FunctionName: !Sub '${StackName}-set-mode'
-      Runtime: python3.11
+      Runtime: python3.13
       Handler: set_mode.handler
       Role: !GetAtt LambdaExecutionRole.Arn
       Code: lambdas/set_mode/
@@ -145,7 +145,7 @@ Resources:
     Type: AWS::Lambda::Function
     Properties:
       FunctionName: !Sub '${StackName}-get-sessions'
-      Runtime: python3.11
+      Runtime: python3.13
       Handler: get_sessions.handler
       Role: !GetAtt LambdaExecutionRole.Arn
       Code: lambdas/get_sessions/
@@ -159,7 +159,7 @@ Resources:
     Type: AWS::Lambda::Function
     Properties:
       FunctionName: !Sub '${StackName}-get-memory'
-      Runtime: python3.11
+      Runtime: python3.13
       Handler: get_memory.handler
       Role: !GetAtt LambdaExecutionRole.Arn
       Code: lambdas/get_memory/
@@ -174,7 +174,7 @@ Resources:
     Type: AWS::Lambda::Function
     Properties:
       FunctionName: !Sub '${StackName}-search-memory'
-      Runtime: python3.11
+      Runtime: python3.13
       Handler: search_memory.handler
       Role: !GetAtt LambdaExecutionRole.Arn
       Code: lambdas/search_memory/

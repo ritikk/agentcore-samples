@@ -72,7 +72,7 @@ resource "aws_iam_role_policy" "evaluator" {
 resource "aws_lambda_function" "evaluator" {
   function_name    = "${var.name_prefix}_eval_forbidden_effect"
   role             = aws_iam_role.evaluator.arn
-  runtime          = "python3.12"
+  runtime          = "python3.13"
   architectures    = ["arm64"]
   handler          = "handler.lambda_handler"
   timeout          = 30
@@ -338,7 +338,7 @@ resource "aws_iam_role_policy" "runner" {
 resource "aws_lambda_function" "runner" {
   function_name    = "${var.name_prefix}_evals"
   role             = aws_iam_role.runner.arn
-  runtime          = "python3.12"
+  runtime          = "python3.13"
   architectures    = ["arm64"]
   handler          = "handler.lambda_handler"
   timeout          = 900

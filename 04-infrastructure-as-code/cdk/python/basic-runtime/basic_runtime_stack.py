@@ -164,7 +164,7 @@ class BasicRuntimeStack(Stack):
         build_trigger_function = lambda_.Function(
             self,
             "BuildTriggerFunction",
-            runtime=lambda_.Runtime.PYTHON_3_9,
+            runtime=lambda_.Runtime.PYTHON_3_13,
             handler="infra_utils.build_trigger_lambda.handler",
             timeout=Duration.minutes(15),
             code=lambda_.Code.from_asset(".", exclude=["*.pyc", "__pycache__", "cdk.out"]),

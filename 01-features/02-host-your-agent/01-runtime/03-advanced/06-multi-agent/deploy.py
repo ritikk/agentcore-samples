@@ -25,7 +25,7 @@ session = Session()
 REGION = session.region_name
 ACCOUNT_ID = session.client("sts").get_caller_identity()["Account"]
 S3_BUCKET = f"agentcore-code-{ACCOUNT_ID}-{REGION}"
-PYTHON_RUNTIME = "PYTHON_3_12"
+PYTHON_RUNTIME = "PYTHON_3_13"
 
 # Agent definitions
 AGENTS = [

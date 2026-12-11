@@ -284,7 +284,7 @@ class PingFederateStack(Stack):
         configure_fn = lambda_.Function(
             self,
             "ConfigurePingFedFn",
-            runtime=lambda_.Runtime.PYTHON_3_12,
+            runtime=lambda_.Runtime.PYTHON_3_13,
             handler="index.handler",
             code=lambda_.Code.from_asset("lambda/configure_pingfed"),
             vpc=self.vpc,

@@ -329,7 +329,7 @@ class AgentCoreRuntimeStack(Stack):
         #     self,
         #     "CoordinatorAgent",
         #     function_name=f"agentcore-coordinator-{self.environment}",
-        #     runtime=Runtime.PYTHON_3_12,
+        #     runtime=Runtime.PYTHON_3_13,
         #     handler="coordinator.handler",
         #     code=Code.from_asset("../../agents/coordinator"),
         #     memory_size=1024,

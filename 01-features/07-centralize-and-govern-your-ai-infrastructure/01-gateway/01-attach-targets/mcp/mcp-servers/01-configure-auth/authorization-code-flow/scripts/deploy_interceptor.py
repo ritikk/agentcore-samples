@@ -43,7 +43,7 @@ from mcp_config import get_required_env, load_env, save_env
 SCRIPTS_DIR = os.path.dirname(os.path.abspath(__file__))
 HANDLER_PATH = os.path.join(SCRIPTS_DIR, "lambda", "interceptor.py")
 HANDLER = "interceptor.lambda_handler"
-RUNTIME = "python3.12"
+RUNTIME = "python3.13"
 TIMEOUT_SECONDS = 10
 IDENTITY_URL_HOST = "bedrock-agentcore"
 GATEWAY_TERMINAL = ("READY", "FAILED", "UPDATE_FAILED", "UPDATE_UNSUCCESSFUL")

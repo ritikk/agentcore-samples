@@ -390,7 +390,7 @@ export class AgentCoreStack extends Stack {
     const projectRoot = path.resolve(process.cwd(), '..', '..');
 
     const txnSearchFn = new lambda_.Function(this, 'TransactionSearchFn', {
-      runtime: lambda_.Runtime.PYTHON_3_11,
+      runtime: lambda_.Runtime.PYTHON_3_13,
       handler: 'infra.transaction_search.handler',
       timeout: cdk.Duration.minutes(2),
       memorySize: 256,
@@ -499,7 +499,7 @@ export class AgentCoreStack extends Stack {
 
     // Custom resource Lambda for OAuth provider lifecycle
     const providerFn = new lambda_.Function(this, 'JiraOauthProviderFn', {
-      runtime: lambda_.Runtime.PYTHON_3_11,
+      runtime: lambda_.Runtime.PYTHON_3_13,
       handler: 'infra.jira_oauth_provider.handler',
       timeout: cdk.Duration.minutes(3),
       memorySize: 256,

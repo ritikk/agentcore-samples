@@ -45,7 +45,7 @@ resource "aws_iam_role_policy_attachment" "pre_token_logs" {
 resource "aws_lambda_function" "pre_token" {
   function_name    = "${var.name_prefix}_pre_token"
   role             = aws_iam_role.pre_token.arn
-  runtime          = "python3.12"
+  runtime          = "python3.13"
   architectures    = ["arm64"]
   handler          = "handler.lambda_handler"
   timeout          = 5

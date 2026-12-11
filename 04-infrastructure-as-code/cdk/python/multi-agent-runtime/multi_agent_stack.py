@@ -329,7 +329,7 @@ class MultiAgentStack(Stack):
             self,
             "CodeBuildTriggerFunction",
             function_name=f"{self.stack_name}-codebuild-trigger",
-            runtime=lambda_.Runtime.PYTHON_3_9,
+            runtime=lambda_.Runtime.PYTHON_3_13,
             handler="build_trigger_lambda.handler",
             code=lambda_.Code.from_asset(os.path.join(os.path.dirname(__file__), "infra_utils")),
             timeout=Duration.minutes(15),

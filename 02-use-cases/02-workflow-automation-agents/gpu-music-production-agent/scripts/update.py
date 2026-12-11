@@ -236,7 +236,7 @@ def main() -> None:
             artifact = {
                 "codeConfiguration": {
                     "code": {"s3": {"bucket": state["s3"]["bucket"], "prefix": key}},
-                    "runtime": "PYTHON_3_12",
+                    "runtime": "PYTHON_3_13",
                     "entryPoint": ["compliance_agent.py"],
                 }
             }

@@ -18,7 +18,7 @@ from boto3.session import Session
 
 AGENT_NAME = "a2a_doc_assistant"
 PROTOCOL = "A2A"
-PYTHON_RUNTIME = "PYTHON_3_12"
+PYTHON_RUNTIME = "PYTHON_3_13"
 ENTRY_POINT = "agent.py"
 CODE_FILES = ["agent.py", "requirements.txt"]
 

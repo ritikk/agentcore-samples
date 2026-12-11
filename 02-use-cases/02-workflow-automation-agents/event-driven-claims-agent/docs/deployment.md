@@ -386,7 +386,7 @@ agentcore validate   # Should print "Valid"
 
 ### Deploy fails: "No agents or gateways defined"
 
-CLI v0.3.0+ expects `agents` (not `runtimes`) as the top-level key. However, `agentcore validate` still accepts `runtimes`. If you encounter this discrepancy, rename `runtimes` → `agents` and add `"type": "AgentCoreRuntime"` to each entry. Also add `"runtimeVersion": "PYTHON_3_12"` if not present.
+CLI v0.3.0+ expects `agents` (not `runtimes`) as the top-level key. However, `agentcore validate` still accepts `runtimes`. If you encounter this discrepancy, rename `runtimes` → `agents` and add `"type": "AgentCoreRuntime"` to each entry. Also add `"runtimeVersion": "PYTHON_3_13"` if not present.
 
 ### Stack in REVIEW_IN_PROGRESS state
 

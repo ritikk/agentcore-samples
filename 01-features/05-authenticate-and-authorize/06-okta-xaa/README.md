@@ -395,7 +395,7 @@ cp main.py lambda_handler.py build/ && (cd build && zip -qr ../function.zip .)
 #       "Principal":{"Service":"lambda.amazonaws.com"},"Action":"sts:AssumeRole"}]}'
 #   aws iam attach-role-policy --role-name obo-todo-lambda-role \
 #     --policy-arn arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
-aws lambda create-function --function-name obo-todo-resource --runtime python3.12 \
+aws lambda create-function --function-name obo-todo-resource --runtime python3.13 \
   --handler lambda_handler.handler --role <lambda-exec-role-arn> \
   --zip-file fileb://function.zip --timeout 20 --memory-size 512 --region us-east-1 \
   --environment "Variables={RESOURCE_AS_ISSUER=<AS issuer>,RESOURCE_API=api://todo}"

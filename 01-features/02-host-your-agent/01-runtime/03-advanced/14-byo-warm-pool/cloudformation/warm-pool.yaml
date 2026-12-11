@@ -140,7 +140,7 @@ Resources:
     Type: AWS::Lambda::Function
     Properties:
       Description: Claims and releases pooled AgentCore sessions, across any registered agent
-      Runtime: python3.12
+      Runtime: python3.13
       Architectures: [arm64]
       Handler: broker.handler
       Code: { S3Bucket: !Ref CodeBucket, S3Key: !Ref CodeKey }
@@ -157,7 +157,7 @@ Resources:
     Type: AWS::Lambda::Function
     Properties:
       Description: Refills every registered pool and retires sessions by age or stale version
-      Runtime: python3.12
+      Runtime: python3.13
       Architectures: [arm64]
       Handler: pool_manager.handler
       Code: { S3Bucket: !Ref CodeBucket, S3Key: !Ref CodeKey }

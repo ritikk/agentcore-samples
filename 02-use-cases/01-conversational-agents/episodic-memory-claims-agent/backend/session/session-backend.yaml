@@ -106,7 +106,7 @@ Resources:
     Type: AWS::Lambda::Function
     Properties:
       FunctionName: !Sub '${StackName}-create-session'
-      Runtime: python3.11
+      Runtime: python3.13
       Handler: create_session.handler
       Role: !GetAtt LambdaExecutionRole.Arn
       Code: lambdas/create_session/
@@ -120,7 +120,7 @@ Resources:
     Type: AWS::Lambda::Function
     Properties:
       FunctionName: !Sub '${StackName}-list-sessions'
-      Runtime: python3.11
+      Runtime: python3.13
       Handler: list_sessions.handler
       Role: !GetAtt LambdaExecutionRole.Arn
       Code: lambdas/list_sessions/
@@ -134,7 +134,7 @@ Resources:
     Type: AWS::Lambda::Function
     Properties:
       FunctionName: !Sub '${StackName}-get-session'
-      Runtime: python3.11
+      Runtime: python3.13
       Handler: get_session.handler
       Role: !GetAtt LambdaExecutionRole.Arn
       Code: lambdas/get_session/
@@ -148,7 +148,7 @@ Resources:
     Type: AWS::Lambda::Function
     Properties:
       FunctionName: !Sub '${StackName}-update-session'
-      Runtime: python3.11
+      Runtime: python3.13
       Handler: update_session.handler
       Role: !GetAtt LambdaExecutionRole.Arn
       Code: lambdas/update_session/
@@ -162,7 +162,7 @@ Resources:
     Type: AWS::Lambda::Function
     Properties:
       FunctionName: !Sub '${StackName}-delete-session'
-      Runtime: python3.11
+      Runtime: python3.13
       Handler: delete_session.handler
       Role: !GetAtt LambdaExecutionRole.Arn
       Code: lambdas/delete_session/
@@ -176,7 +176,7 @@ Resources:
     Type: AWS::Lambda::Function
     Properties:
       FunctionName: !Sub '${StackName}-get-session-messages'
-      Runtime: python3.11
+      Runtime: python3.13
       Handler: get_session_messages.handler
       Role: !GetAtt LambdaExecutionRole.Arn
       Code: lambdas/get_session_messages/

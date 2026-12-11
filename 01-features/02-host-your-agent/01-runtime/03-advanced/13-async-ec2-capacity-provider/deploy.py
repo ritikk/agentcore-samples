@@ -78,7 +78,7 @@ _ARCH = {
     "LINUX_X86_64": {"pip_platform": "x86_64-manylinux2014"},
 }[OPERATING_SYSTEM]
 
-PYTHON_RUNTIME = "PYTHON_3_12"
+PYTHON_RUNTIME = "PYTHON_3_13"
 PYTHON_VERSION = "3.12"
 MODEL_ID = os.environ.get("MODEL_ID", "global.anthropic.claude-sonnet-4-5-20250929-v1:0")
 

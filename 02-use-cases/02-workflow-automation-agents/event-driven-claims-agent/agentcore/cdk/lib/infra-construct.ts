@@ -118,7 +118,7 @@ export class InfraConstruct extends Construct {
 
     const policyLookupFn = new lambda_.Function(this, 'PolicyLookupFn', {
       functionName: 'ClaimsAgent-PolicyLookup',
-      runtime: lambda_.Runtime.PYTHON_3_12,
+      runtime: lambda_.Runtime.PYTHON_3_13,
       handler: 'handler.handler',
       code: lambda_.Code.fromAsset(path.join(lambdasPath, 'policy_lookup')),
       environment: { POLICIES_TABLE: policiesTable.tableName },
@@ -128,7 +128,7 @@ export class InfraConstruct extends Construct {
 
     const createClaimFn = new lambda_.Function(this, 'CreateClaimFn', {
       functionName: 'ClaimsAgent-CreateClaim',
-      runtime: lambda_.Runtime.PYTHON_3_12,
+      runtime: lambda_.Runtime.PYTHON_3_13,
       handler: 'handler.handler',
       code: lambda_.Code.fromAsset(path.join(lambdasPath, 'create_claim')),
       environment: { CLAIMS_TABLE: claimsTable.tableName },
@@ -138,7 +138,7 @@ export class InfraConstruct extends Construct {
 
     const humanReviewFn = new lambda_.Function(this, 'HumanReviewFn', {
       functionName: 'ClaimsAgent-HumanReview',
-      runtime: lambda_.Runtime.PYTHON_3_12,
+      runtime: lambda_.Runtime.PYTHON_3_13,
       handler: 'handler.handler',
       code: lambda_.Code.fromAsset(path.join(lambdasPath, 'human_review')),
       environment: {
@@ -152,7 +152,7 @@ export class InfraConstruct extends Construct {
 
     const notificationFn = new lambda_.Function(this, 'NotificationFn', {
       functionName: 'ClaimsAgent-Notification',
-      runtime: lambda_.Runtime.PYTHON_3_12,
+      runtime: lambda_.Runtime.PYTHON_3_13,
       handler: 'handler.handler',
       code: lambda_.Code.fromAsset(path.join(lambdasPath, 'notification')),
       environment: { SENDER_EMAIL: process.env.SENDER_EMAIL || 'noreply@example.com' },
@@ -167,7 +167,7 @@ export class InfraConstruct extends Construct {
 
     const listPendingFn = new lambda_.Function(this, 'ListPendingFn', {
       functionName: 'ClaimsAgent-ListPending',
-      runtime: lambda_.Runtime.PYTHON_3_12,
+      runtime: lambda_.Runtime.PYTHON_3_13,
       handler: 'handler.handler',
       code: lambda_.Code.fromAsset(path.join(lambdasPath, 'list_pending_claims')),
       environment: { CLAIMS_TABLE: claimsTable.tableName },
@@ -177,7 +177,7 @@ export class InfraConstruct extends Construct {
 
     const resolveClaimFn = new lambda_.Function(this, 'ResolveClaimFn', {
       functionName: 'ClaimsAgent-ResolveClaim',
-      runtime: lambda_.Runtime.PYTHON_3_12,
+      runtime: lambda_.Runtime.PYTHON_3_13,
       handler: 'handler.handler',
       code: lambda_.Code.fromAsset(path.join(lambdasPath, 'resolve_claim')),
       environment: {
@@ -224,7 +224,7 @@ export class InfraConstruct extends Construct {
 
     this.triggerFn = new lambda_.Function(this, 'TriggerFn', {
       functionName: 'ClaimsAgent-Trigger',
-      runtime: lambda_.Runtime.PYTHON_3_12,
+      runtime: lambda_.Runtime.PYTHON_3_13,
       handler: 'handler.handler',
       code: lambda_.Code.fromAsset(path.join(lambdasPath, 'trigger')),
       environment: {

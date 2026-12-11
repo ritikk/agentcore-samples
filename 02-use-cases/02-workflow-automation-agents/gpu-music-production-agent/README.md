@@ -751,7 +751,7 @@ two kinds of artifact, and this sample ships both onto **one** capacity provider
 ```
 
 The container agents are registered with `containerConfiguration.containerUri`; the
-compliance agent with `codeConfiguration.code.s3` plus `runtime: PYTHON_3_12` and
+compliance agent with `codeConfiguration.code.s3` plus `runtime: PYTHON_3_13` and
 `entryPoint: ["compliance_agent.py"]`. Measured **82.0 MB compressed, 235.0 MB
 uncompressed** against service limits of 250 MB and 750 MB. It fits because compliance
 needs numpy and scipy but no torch — the same reason the GPU agent *cannot* be a zip.

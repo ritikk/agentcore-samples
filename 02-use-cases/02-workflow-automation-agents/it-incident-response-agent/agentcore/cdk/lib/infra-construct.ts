@@ -349,7 +349,7 @@ export class InfraConstruct extends Construct {
     };
 
     const lookupUserFn = new lambda_.Function(this, 'LookupUserFn', {
-      runtime: lambda_.Runtime.PYTHON_3_11,
+      runtime: lambda_.Runtime.PYTHON_3_13,
       handler: 'tools.lookup_user.lambda_handler',
       timeout: cdk.Duration.seconds(15),
       memorySize: 256,
@@ -361,7 +361,7 @@ export class InfraConstruct extends Construct {
     this.ticketsTable.grantReadData(lookupUserFn);
 
     const getProcessInfoFn = new lambda_.Function(this, 'GetProcessInfoFn', {
-      runtime: lambda_.Runtime.PYTHON_3_11,
+      runtime: lambda_.Runtime.PYTHON_3_13,
       handler: 'tools.get_process_info.lambda_handler',
       timeout: cdk.Duration.seconds(15),
       memorySize: 256,
@@ -372,7 +372,7 @@ export class InfraConstruct extends Construct {
     processesTable.grantReadData(getProcessInfoFn);
 
     const createChangeRequestFn = new lambda_.Function(this, 'CreateChangeRequestFn', {
-      runtime: lambda_.Runtime.PYTHON_3_11,
+      runtime: lambda_.Runtime.PYTHON_3_13,
       handler: 'tools.create_change_request.lambda_handler',
       timeout: cdk.Duration.seconds(15),
       memorySize: 256,
@@ -400,7 +400,7 @@ export class InfraConstruct extends Construct {
     // query_kb — only if KB is available (created or pre-existing)
     if (this.knowledgeBaseId) {
       const queryKbFn = new lambda_.Function(this, 'QueryKbFn', {
-        runtime: lambda_.Runtime.PYTHON_3_11,
+        runtime: lambda_.Runtime.PYTHON_3_13,
         handler: 'tools.query_kb.lambda_handler',
         timeout: cdk.Duration.seconds(30),
         memorySize: 256,
@@ -430,7 +430,7 @@ export class InfraConstruct extends Construct {
     });
 
     this.triggerFn = new lambda_.Function(this, 'TicketEventHandlerFn', {
-      runtime: lambda_.Runtime.PYTHON_3_11,
+      runtime: lambda_.Runtime.PYTHON_3_13,
       handler: 'trigger.ticket_event_handler.lambda_handler',
       timeout: cdk.Duration.seconds(30),
       memorySize: 256,
@@ -477,7 +477,7 @@ export class InfraConstruct extends Construct {
     // ─── DynamoDB Seeder (Custom Resource) ────────────────────────
 
     const seederFn = new lambda_.Function(this, 'SeederFn', {
-      runtime: lambda_.Runtime.PYTHON_3_11,
+      runtime: lambda_.Runtime.PYTHON_3_13,
       handler: 'infra.seeder.handler',
       timeout: cdk.Duration.minutes(3),
       memorySize: 256,

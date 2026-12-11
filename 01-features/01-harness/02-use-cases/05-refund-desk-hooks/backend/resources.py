@@ -283,7 +283,7 @@ def ensure_resources() -> dict:
         fn_name = f"refund-desk-{name.replace('_', '-')}-{suffix}"
         create_args = {
             "FunctionName": fn_name,
-            "Runtime": "python3.12",
+            "Runtime": "python3.13",
             "Role": state["lambda_role_arn"],
             "Handler": f"{Path(source).stem}.lambda_handler",
             "Code": {"ZipFile": _zip_lambda(source)},

@@ -190,7 +190,7 @@ resource "aws_iam_role_policy" "api" {
 resource "aws_lambda_function" "api" {
   function_name    = "${var.name_prefix}_api"
   role             = aws_iam_role.api.arn
-  runtime          = "python3.12"
+  runtime          = "python3.13"
   architectures    = ["arm64"]
   handler          = "app.lambda_handler"
   timeout          = 60 # an agent run takes 10-40 s; CloudFront waits up to 60 s for this origin

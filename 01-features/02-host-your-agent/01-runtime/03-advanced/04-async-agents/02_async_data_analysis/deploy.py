@@ -17,7 +17,7 @@ from boto3.session import Session
 
 AGENT_NAME = "async_data_analysis_agent"
 PROTOCOL = "HTTP"
-PYTHON_RUNTIME = "PYTHON_3_12"
+PYTHON_RUNTIME = "PYTHON_3_13"
 ENTRY_POINT = "async_data_analysis_agent.py"
 CODE_FILES = ["async_data_analysis_agent.py", "requirements.txt"]
 

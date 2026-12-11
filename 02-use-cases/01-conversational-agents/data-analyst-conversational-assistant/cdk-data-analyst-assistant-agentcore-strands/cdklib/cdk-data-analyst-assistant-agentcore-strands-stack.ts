@@ -203,7 +203,7 @@ export class CdkDataAnalystAssistantAgentcoreStrandsStack extends cdk.Stack {
 
     // Lambda function that initializes the database (table + data + read-only user)
     const dataLoaderFn = new lambda.Function(this, 'DataLoaderFunction', {
-      runtime: lambda.Runtime.PYTHON_3_12,
+      runtime: lambda.Runtime.PYTHON_3_13,
       handler: 'index.handler',
       code: lambda.Code.fromAsset(path.join(__dirname, '../resources/lambdas/data-loader')),
       timeout: cdk.Duration.minutes(10),
@@ -530,7 +530,7 @@ export class CdkDataAnalystAssistantAgentcoreStrandsStack extends cdk.Stack {
 
     // Lambda function exposing PostgreSQL tools for Gateway
     const dbToolsLambda = new lambda.Function(this, 'DbToolsLambda', {
-      runtime: lambda.Runtime.PYTHON_3_12,
+      runtime: lambda.Runtime.PYTHON_3_13,
       handler: 'lambda_function.lambda_handler',
       code: lambda.Code.fromAsset(path.join(__dirname, '../../lambdas/db_tools')),
       timeout: cdk.Duration.minutes(2),

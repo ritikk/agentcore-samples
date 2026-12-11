@@ -109,7 +109,7 @@ coordinator_role = Role(
 # Lambda Function
 coordinator = Function(
     function_name="agentcore-coordinator-dev",
-    runtime=Runtime.PYTHON_3_12,
+    runtime=Runtime.PYTHON_3_13,
     handler="coordinator.handler",
     code=Code.from_asset("../../agents/coordinator"),
     memory_size=1024,

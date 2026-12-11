@@ -136,7 +136,7 @@ resp = control.create_agent_runtime(
     agentRuntimeArtifact={
         "codeConfiguration": {
             "code": {"s3": {"bucket": "my-bucket", "prefix": "my-agent/code.zip"}},
-            "runtime": "PYTHON_3_12",
+            "runtime": "PYTHON_3_13",
             "entryPoint": ["agent.py"],
         }
     },

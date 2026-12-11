@@ -116,7 +116,7 @@ def build_image(region: str, account_id: str, agent_name: str, role_arn: str) ->
             agent_name: {
                 "name": agent_name,
                 "entrypoint": "bot.py",
-                "runtime": "python3.12",
+                "runtime": "python3.13",
                 "aws": {
                     "account": account_id,
                     "region": region,

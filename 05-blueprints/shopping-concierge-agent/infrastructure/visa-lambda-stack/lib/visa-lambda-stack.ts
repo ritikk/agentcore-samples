@@ -12,11 +12,11 @@ export class VisaLambdaStack extends cdk.Stack {
 
     // Lambda function for Visa proxy - using standard Python runtime with ZIP deployment
     const visaLambda = new lambda.Function(this, 'VisaProxyLambda', {
-      runtime: lambda.Runtime.PYTHON_3_11,
+      runtime: lambda.Runtime.PYTHON_3_13,
       handler: 'handler.handler',
       code: lambda.Code.fromAsset('../../concierge_agent/local-visa-server', {
         bundling: {
-          image: lambda.Runtime.PYTHON_3_11.bundlingImage,
+          image: lambda.Runtime.PYTHON_3_13.bundlingImage,
           command: [
             'bash', '-c',
             [

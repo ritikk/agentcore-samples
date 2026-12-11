@@ -185,7 +185,7 @@ class WeatherAgentStack(Stack):
         build_trigger_function = lambda_.Function(
             self,
             "BuildTriggerFunction",
-            runtime=lambda_.Runtime.PYTHON_3_9,
+            runtime=lambda_.Runtime.PYTHON_3_13,
             handler="infra_utils.build_trigger_lambda.handler",
             timeout=Duration.minutes(15),
             code=lambda_.Code.from_asset(".", exclude=["*.pyc", "__pycache__", "cdk.out"]),
@@ -244,7 +244,7 @@ class WeatherAgentStack(Stack):
         memory_initializer_function = lambda_.Function(
             self,
             "MemoryInitializerFunction",
-            runtime=lambda_.Runtime.PYTHON_3_9,
+            runtime=lambda_.Runtime.PYTHON_3_13,
             handler="infra_utils.memory_initializer_lambda.handler",
             timeout=Duration.minutes(5),
             code=lambda_.Code.from_asset(".", exclude=["*.pyc", "__pycache__", "cdk.out"]),

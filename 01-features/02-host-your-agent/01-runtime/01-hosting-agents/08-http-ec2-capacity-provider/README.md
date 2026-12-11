@@ -348,7 +348,7 @@ resp = agentcore.create_agent_runtime(
     agentRuntimeArtifact={
         "codeConfiguration": {                       # zip
             "code": {"s3": {"bucket": BUCKET, "prefix": ZIP_KEY}},
-            "runtime": "PYTHON_3_12",
+            "runtime": "PYTHON_3_13",
             "entryPoint": ["agent.py"],
         }
         # or, for a container:

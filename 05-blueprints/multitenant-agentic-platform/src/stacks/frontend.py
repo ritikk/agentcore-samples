@@ -112,7 +112,7 @@ class FrontendConstruct(Construct):
             self,
             "ConfigInjectorLambda",
             function_name="frontend-config-injector",
-            runtime=lambda_.Runtime.PYTHON_3_10,
+            runtime=lambda_.Runtime.PYTHON_3_13,
             handler="handler.lambda_handler",
             code=lambda_.Code.from_asset(os.path.join(cdk_app_dir, "lambda_functions/config_injector")),
             timeout=Duration.seconds(60),
