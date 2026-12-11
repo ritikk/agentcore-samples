@@ -2,9 +2,8 @@
 import json
 import os
 import sys
-import time
 import pytest
-from unittest.mock import patch, MagicMock, PropertyMock
+from unittest.mock import patch, MagicMock
 from botocore.exceptions import ClientError
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "coding-agent"))
@@ -55,7 +54,7 @@ class TestInvokeSandbox:
         try:
             import importlib
             importlib.reload(sc)
-            result = sc.invoke_sandbox("run_command", "s" * 33, "T1", cmd="ls")
+            sc.invoke_sandbox("run_command", "s" * 33, "T1", cmd="ls")
             # After reload without SANDBOX_ARN, it should error
         except Exception:
             pass

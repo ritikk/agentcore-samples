@@ -30,14 +30,14 @@ export class AgentCoreStack extends cdk.Stack {
 
         // Customer Domain Lambda
         this.customerLambda = new lambda.Function(this, `${props.appName}-CustomerLambda`, {
-            runtime: lambda.Runtime.PYTHON_3_12,
+            runtime: lambda.Runtime.PYTHON_3_13,
             handler: "customer_handler.lambda_handler",
             code: lambda.AssetCode.fromAsset(path.join(__dirname, '../../../mcp/lambda'))
         });
 
         // Order Domain Lambda
         this.orderLambda = new lambda.Function(this, `${props.appName}-OrderLambda`, {
-            runtime: lambda.Runtime.PYTHON_3_12,
+            runtime: lambda.Runtime.PYTHON_3_13,
             handler: "order_handler.lambda_handler",
             code: lambda.AssetCode.fromAsset(path.join(__dirname, '../../../mcp/lambda'))
         });

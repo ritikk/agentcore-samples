@@ -91,7 +91,6 @@ BLOCKED_COST_PATTERNS = ["cost_per_unit", "profit_margin", "wholesale_price", "p
 def handle_execute_sql_query(event):
     """Execute a read-only SQL query against Aurora PostgreSQL via RDS Data API."""
     sql_query = event.get("sql_query", "")
-    description = event.get("description", "")
 
     if not sql_query:
         return {"error": "sql_query parameter is required"}

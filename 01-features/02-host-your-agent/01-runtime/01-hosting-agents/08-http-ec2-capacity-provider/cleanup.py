@@ -163,8 +163,8 @@ def delete_capacity_provider(agentcore, config, attempts: int = 20) -> None:
             except Exception as exc:  # noqa: BLE001
                 print(f"    retry rejected: {type(exc).__name__}", flush=True)
         time.sleep(15)
-    print(f"  still not deleted after 30 min. Check for running instances, then "
-          f"retry:\n    python cleanup.py   # safe to run again")
+    print("  still not deleted after 30 min. Check for running instances, then "
+          "retry:\n    python cleanup.py   # safe to run again")
 
 
 def empty_and_delete_bucket(region: str, bucket: str) -> None:

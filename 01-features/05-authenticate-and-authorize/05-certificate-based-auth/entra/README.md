@@ -104,7 +104,7 @@ only need M2M.
    Azure Resource Manager).
 3. **AWS credentials** with permission to call `kms`, `sts`, and
    `bedrock-agentcore-control`.
-4. **Python 3.10+.**
+4. **Python 3.13+.**
 
 Optional: if you'd rather not use `az`, see
 [Manual Entra configuration](#manual-entra-configuration-alternative-to-the-automated-path)

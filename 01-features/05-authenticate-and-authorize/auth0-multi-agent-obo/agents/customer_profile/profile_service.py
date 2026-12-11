@@ -9,7 +9,7 @@ and includes audit logging for all changes.
 
 import logging
 from typing import Dict, Any, Optional
-from datetime import datetime
+from datetime import datetime, timezone
 from copy import deepcopy
 
 logger = logging.getLogger(__name__)
@@ -180,7 +180,7 @@ class ProfileService:
                 profile[field] = value
 
         # Update metadata
-        profile["last_updated"] = datetime.utcnow().isoformat() + "Z"
+        profile["last_updated"] = datetime.now(timezone.utc).replace(tzinfo=None).isoformat() + "Z"
         profile["updated_by"] = updated_by
 
         # Audit log
@@ -234,7 +234,7 @@ class ProfileService:
         profile[address_type] = address
 
         # Update metadata
-        profile["last_updated"] = datetime.utcnow().isoformat() + "Z"
+        profile["last_updated"] = datetime.now(timezone.utc).replace(tzinfo=None).isoformat() + "Z"
         profile["updated_by"] = updated_by
 
         # Audit log
@@ -288,7 +288,7 @@ class ProfileService:
         profile[field_name] = phone_number
 
         # Update metadata
-        profile["last_updated"] = datetime.utcnow().isoformat() + "Z"
+        profile["last_updated"] = datetime.now(timezone.utc).replace(tzinfo=None).isoformat() + "Z"
         profile["updated_by"] = updated_by
 
         # Audit log
@@ -347,7 +347,7 @@ class ProfileService:
                     profile["marketing_preferences"][key] = marketing[key]
 
         # Update metadata
-        profile["last_updated"] = datetime.utcnow().isoformat() + "Z"
+        profile["last_updated"] = datetime.now(timezone.utc).replace(tzinfo=None).isoformat() + "Z"
         profile["updated_by"] = updated_by
 
         # Audit log
@@ -381,7 +381,7 @@ class ProfileService:
             updated_by: Who made the change
         """
         audit_entry = {
-            "timestamp": datetime.utcnow().isoformat() + "Z",
+            "timestamp": datetime.now(timezone.utc).replace(tzinfo=None).isoformat() + "Z",
             "customer_id": customer_id,
             "action": action,
             "updated_by": updated_by,

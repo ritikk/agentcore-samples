@@ -76,7 +76,7 @@ The sample uses general-purpose mode because ACM doesn't issue certificates from
 
 - [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) 2.27 or later
 - [AWS CDK CLI](https://docs.aws.amazon.com/cdk/v2/guide/getting-started.html) 2.1148.1 or later. The sample pins `aws-cdk-lib` 2.277.0, and earlier CLI versions fail with `Cloud assembly schema version mismatch`.
-- [uv](https://docs.astral.sh/uv/) and Python 3.12 or later
+- [uv](https://docs.astral.sh/uv/) and Python 3.13 or later
 - Node.js 20 or later
 - [AgentCore CLI](https://github.com/aws/agentcore-cli) 0.30.0 (`npm install -g @aws/agentcore@0.30.0`)
 - boto3 and botocore 1.44.2 or later, which add `certificateConfigurations`. `uv sync` installs them.

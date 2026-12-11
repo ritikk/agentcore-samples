@@ -29,7 +29,6 @@ import uuid
 from typing import Any
 
 import boto3
-import botocore.exceptions
 
 HERE = pathlib.Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
@@ -183,7 +182,6 @@ def invoke_agent(endpoint: str, token_headers: dict[str, str]) -> None:
 
 def print_verification_links(microvm_id: str) -> None:
     r = config.REGION
-    acct = config.account_id()
     lg = config.AGENT_LOG_GROUP.replace("/", "$252F")
 
     print("\n\033[1mVerify telemetry landed in AgentCore Observability\033[0m")

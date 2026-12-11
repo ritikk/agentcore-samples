@@ -98,7 +98,7 @@ URL:
   `PORTAL_URL` are already in `scripts/.env` if you followed those.
 - **AWS credentials** able to call `bedrock-agentcore-control`, create a Lambda function and
   an IAM role, and `put_role_policy` on the gateway's service role.
-- **`uv`** and Python ≥ 3.12; **boto3/botocore ≥ 1.43.88**. Every command runs from
+- **`uv`** and Python ≥ 3.13; **boto3/botocore ≥ 1.43.88**. Every command runs from
   `authorization-code-flow/` — the parent of this directory.
 
 Because the exact URL-mode elicitation `params` shape is not in the public docs, this is a

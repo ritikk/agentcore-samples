@@ -193,7 +193,7 @@ class AgentCorePaymentsX402SecureDataAgentStack(Stack):
             self,
             "BuildTriggerFn",
             function_name="pay-for-x402-secure-data-build-trigger",
-            runtime=aws_lambda.Runtime.PYTHON_3_12,
+            runtime=aws_lambda.Runtime.PYTHON_3_13,
             handler="index.handler",
             role=build_trigger_role,
             timeout=Duration.minutes(15),

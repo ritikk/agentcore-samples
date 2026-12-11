@@ -313,7 +313,7 @@ class AgentCoreRuntimeStack(Stack):
         """
         print("  [STUB] Would create: Coordinator Agent Lambda Function")
         print(f"    - agentcore-coordinator-{self.environment}")
-        print("      Runtime: Python 3.12")
+        print("      Runtime: Python 3.13")
         print("      Memory: 1024 MB")
         print("      Timeout: 30 seconds")
         print("      Environment Variables:")
@@ -329,7 +329,7 @@ class AgentCoreRuntimeStack(Stack):
         #     self,
         #     "CoordinatorAgent",
         #     function_name=f"agentcore-coordinator-{self.environment}",
-        #     runtime=Runtime.PYTHON_3_12,
+        #     runtime=Runtime.PYTHON_3_13,
         #     handler="coordinator.handler",
         #     code=Code.from_asset("../../agents/coordinator"),
         #     memory_size=1024,
@@ -355,7 +355,7 @@ class AgentCoreRuntimeStack(Stack):
         """
         print("  [STUB] Would create: Customer Profile Agent Lambda Function")
         print(f"    - agentcore-customer-profile-{self.environment}")
-        print("      Runtime: Python 3.12")
+        print("      Runtime: Python 3.13")
         print("      Memory: 512 MB")
         print("      Timeout: 15 seconds")
         print("      Environment Variables:")
@@ -376,7 +376,7 @@ class AgentCoreRuntimeStack(Stack):
         """
         print("  [STUB] Would create: Accounts Agent Lambda Function")
         print(f"    - agentcore-accounts-{self.environment}")
-        print("      Runtime: Python 3.12")
+        print("      Runtime: Python 3.13")
         print("      Memory: 512 MB")
         print("      Timeout: 15 seconds")
         print("      Environment Variables:")

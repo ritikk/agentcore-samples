@@ -9,6 +9,6 @@
 # execution role's credentials (picked up from the standard AWS SDK chain).
 set -euo pipefail
 
-# python3.11 is installed explicitly by the Dockerfile because Strands
+# python3.13 is installed explicitly by the Dockerfile because Strands
 # requires >= 3.10 and AL2023's default `python3` is 3.9.
-exec opentelemetry-instrument python3.11 -u /app/agent.py
+exec opentelemetry-instrument python3.13 -u /app/agent.py

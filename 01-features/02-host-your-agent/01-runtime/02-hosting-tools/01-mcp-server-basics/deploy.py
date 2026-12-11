@@ -28,7 +28,7 @@ from boto3.session import Session
 
 AGENT_NAME = "basic_mcp_server"
 PROTOCOL = "MCP"
-PYTHON_RUNTIME = "PYTHON_3_12"
+PYTHON_RUNTIME = "PYTHON_3_13"
 ENTRY_POINT = "mcp_server.py"
 CODE_FILES = ["mcp_server.py"]
 # Only the server's dependencies get vendored into the zip. requirements.txt also

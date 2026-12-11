@@ -443,7 +443,7 @@ Every failure message includes guidance on the recommended corrective action. Th
 
 | Message or symptom | Cause | Resolution |
 | --- | --- | --- |
-| `This tool needs Python 3.10+ with boto3 1.43.66 or newer` | The CLI could not locate a Python interpreter whose boto3 models both registry APIs. The new Registry control plane's model first shipped in botocore 1.43.66, which requires Python 3.10. | Run `python3 -m pip install 'boto3>=1.43.66'`, or set the `PYTHON` environment variable to the path of a supported interpreter. |
+| `This tool needs Python 3.13+ with boto3 1.43.66 or newer` | The CLI could not locate a Python interpreter whose boto3 models both registry APIs. The new Registry control plane's model first shipped in botocore 1.43.66, which requires Python 3.10. | Run `python3 -m pip install 'boto3>=1.43.66'`, or set the `PYTHON` environment variable to the path of a supported interpreter. |
 | `this SDK has no service model for agent-registry-control` | A pre-flight check found an SDK too old to write target records. On AWS Glue the SDK is installed by the job's `--additional-python-modules`, so this means the deployment predates that setting. | Locally, upgrade boto3 as above. On AWS Glue, redeploy with `agent-registry-migration deploy`. |
 | `No configuration at …` | No configuration file was found at the expected path. | Run `agent-registry-migration init`, or pass `--config <path>` to specify the file location. |
 | `still has a placeholder target registry id` | The `init` command could not create the target registry, or was answered `n` when it offered to. | Run `agent-registry-migration target-config --create` to create it and record its ID, or create the registry yourself and update `target.registryId` in the configuration file. |
@@ -484,6 +484,8 @@ The deployed stack creates an S3 bucket, two Glue jobs, and an SSM Parameter Sto
 
 30 minutes per job is a conservative upper bound — most migrations complete well under that, and billing is per second with a one-minute minimum.
 
-Both jobs run on AWS Glue 5.0 with the default `engine.glueWorkerType` of `G.1X` and `engine.glueNumberOfWorkers` of `2`, which is the smallest configuration AWS Glue accepts for a batch job — 2 DPU. Raising either only costs more: each job is a single-threaded loop that uses one worker and never distributes work, so a wider or larger cluster does nothing for a migration.
+Both jobs run on AWS Glue 6.0 (Python 3.13) with the default `engine.glueWorkerType` of `G.1X` and `engine.glueNumberOfWorkers` of `2`, which is the smallest configuration AWS Glue accepts for a batch job — 2 DPU. Raising either only costs more: each job is a single-threaded loop that uses one worker and never distributes work, so a wider or larger cluster does nothing for a migration.
+
+Earlier releases of this tool deployed the jobs on AWS Glue 5.0 (Spark 3.5, Python 3.11). Glue 6.0 moves to Spark 4.1 and Python 3.13. The jobs never create a SparkContext, so the Spark change does not affect them, but redeploying an existing engine replaces the job runtime: run `agent-registry-migration check` after the redeploy to confirm the SDK each side reports.
 
 Pricing shown is for `us-east-1`. Rates may vary by region. See [AWS Glue pricing](https://aws.amazon.com/glue/pricing/) for current rates.

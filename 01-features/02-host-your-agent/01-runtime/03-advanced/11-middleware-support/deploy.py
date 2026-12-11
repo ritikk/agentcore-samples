@@ -16,7 +16,7 @@ from boto3.session import Session
 
 AGENT_NAME = "middleware_agent"
 PROTOCOL = "HTTP"
-PYTHON_RUNTIME = "PYTHON_3_12"
+PYTHON_RUNTIME = "PYTHON_3_13"
 ENTRY_POINT = "middleware_agent.py"
 CODE_FILES = ["middleware_agent.py", "requirements.txt"]
 

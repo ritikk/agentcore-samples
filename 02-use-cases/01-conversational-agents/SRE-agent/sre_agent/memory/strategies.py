@@ -1,6 +1,6 @@
 import json
 import logging
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
 from pydantic import BaseModel, Field
@@ -166,7 +166,7 @@ def _retrieve_user_preferences(
                                 "categories": preference_data.get("categories", []),
                             },
                             "context": preference_data.get("context", ""),
-                            "timestamp": mem.get("createdAt", datetime.utcnow()),
+                            "timestamp": mem.get("createdAt", datetime.now(timezone.utc).replace(tzinfo=None)),
                         }
 
                         preferences.append(UserPreference(**transformed_preference))
@@ -403,7 +403,7 @@ def _retrieve_investigation_summaries(
                                 else main_content
                             ],
                             context=f"Retrieved from memory: {topic_name}",
-                            timestamp=mem.get("createdAt", datetime.utcnow()),
+                            timestamp=mem.get("createdAt", datetime.now(timezone.utc).replace(tzinfo=None)),
                         )
                         summaries.append(investigation_summary)
 

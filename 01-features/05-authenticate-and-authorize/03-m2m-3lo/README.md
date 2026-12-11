@@ -61,7 +61,7 @@ AgentCore runtime  ──validates JWT──▶  Cognito User Pool
 ## Prerequisites
 
 - **Node.js** 20.x or later
-- **Python** 3.10+
+- **Python** 3.13+
 - **uv** ([install](https://docs.astral.sh/uv/getting-started/installation/))
 - **AWS credentials** configured
 - **AgentCore CLI** installed:

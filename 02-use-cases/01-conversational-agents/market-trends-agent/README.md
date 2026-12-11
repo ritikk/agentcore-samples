@@ -46,7 +46,7 @@ See [Systematic Agent Quality Improvement](#systematic-agent-quality-improvement
 
 ### Prerequisites
 
-- Python 3.10+ and [uv](https://docs.astral.sh/uv/) — no Docker, Node.js or CodeBuild needed
+- Python 3.13+ and [uv](https://docs.astral.sh/uv/) — no Docker, Node.js or CodeBuild needed
 - AWS CLI configured with appropriate credentials
 - boto3 ≥ 1.42 — required for the Evaluations control-plane APIs (`list_evaluators`, `create_evaluator`, `create_online_evaluation_config`). `uv sync` installs a compatible version.
 - Access to Amazon Bedrock AgentCore

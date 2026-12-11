@@ -165,7 +165,7 @@ def create_agent_runtime(
     s3_bucket: str,
     s3_prefix: str,
     entry_point: str,
-    python_runtime: str = "PYTHON_3_12",
+    python_runtime: str = "PYTHON_3_13",
     protocol: str = "HTTP",
     environment_variables: dict | None = None,
     description: str = "",

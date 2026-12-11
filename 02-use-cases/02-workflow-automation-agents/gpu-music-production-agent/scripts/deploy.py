@@ -56,8 +56,8 @@ BUILD_PLATFORM = "linux/amd64"
 # the container base (Debian bookworm) is glibc 2.36 and the zip runtime
 # (Amazon Linux 2023) is glibc 2.34.
 WHEEL_PLATFORM = "x86_64-manylinux_2_28"
-PYTHON_RUNTIME = "PYTHON_3_12"
-PYTHON_VERSION = "3.12"
+PYTHON_RUNTIME = "PYTHON_3_13"
+PYTHON_VERSION = "3.13"
 
 TRACKS_VOLUME, TRACKS_MOUNT = "tracks", "/mnt/tracks"
 MODELS_VOLUME, MODELS_MOUNT = "models", "/mnt/models"

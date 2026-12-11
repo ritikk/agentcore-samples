@@ -13,7 +13,7 @@
       "build": "CodeZip",
       "entrypoint": "main.py",
       "codeLocation": "app/private-idp-keycloak-agent/",
-      "runtimeVersion": "PYTHON_3_12",
+      "runtimeVersion": "PYTHON_3_13",
       "envVars": [],
       "networkMode": "PUBLIC",
       "protocol": "HTTP"

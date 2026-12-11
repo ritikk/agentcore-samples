@@ -13,7 +13,7 @@
   in your Entra tenant. Confirm your tenant with `az account show --query tenantId -o tsv`.
 - **AWS credentials** with permission to call `bedrock-agentcore-control` and to create an
   IAM role.
-- **`uv`** and Python ≥ 3.12. Every command below runs from `authorization-code-flow/`
+- **`uv`** and Python ≥ 3.13. Every command below runs from `authorization-code-flow/`
   — the parent of this directory.
 - **boto3/botocore ≥ 1.43.88.** `pyproject.toml` floors both. Older SDKs do not know the
   consent portal operations you will need when you set up the portal.

@@ -38,7 +38,7 @@
 # ## Prerequisites
 #
 # To execute this tutorial you will need:
-# - Python 3.10+
+# - Python 3.13+
 # - AWS credentials with Amazon Bedrock AgentCore Memory permissions
 # - Amazon Bedrock AgentCore SDK
 # Let's get started by setting up our environment and creating our long-term memory resource with the appropriate extraction strategy!

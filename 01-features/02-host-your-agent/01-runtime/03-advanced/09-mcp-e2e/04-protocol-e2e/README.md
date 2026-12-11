@@ -29,7 +29,7 @@ A small MCP server on Amazon Bedrock AgentCore Runtime, protected by an Amazon C
 
 ## Prerequisites
 
-Python 3.12 or later, AWS credentials, and a Region where AgentCore Runtime V2 is available (for example `us-west-2`). From the folder above this one:
+Python 3.13 or later, AWS credentials, and a Region where AgentCore Runtime V2 is available (for example `us-west-2`). From the folder above this one:
 
 ```bash
 pip install -r requirements.txt

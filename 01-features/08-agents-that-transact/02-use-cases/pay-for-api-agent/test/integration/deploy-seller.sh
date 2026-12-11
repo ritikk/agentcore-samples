@@ -9,7 +9,7 @@
 #   - AWS CLI v2 configured (aws configure)
 #   - AWS CDK v2 installed (npm install -g aws-cdk)
 #   - Node.js 20+ and npm
-#   - Python 3.10+ with pip (for the CDK Python dependencies)
+#   - Python 3.13+ with pip (for the CDK Python dependencies)
 #
 # Optional:
 #   - SELLER_WALLET_ADDRESS=0x…            # EVM (Base Sepolia) payout wallet

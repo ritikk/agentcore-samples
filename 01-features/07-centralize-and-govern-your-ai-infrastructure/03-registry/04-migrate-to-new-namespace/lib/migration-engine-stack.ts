@@ -50,9 +50,11 @@ const REGISTRIES_DESCRIPTION =
   'mid-run: transform/load reconciles against the extract manifest and fails if a mapping differs.';
 
 // The Glue version the jobs run on. It is here rather than in configuration because it is not a
-// preference: 5.0 is the runtime whose interpreter is new enough for the SDK that carries the target
-// service model (see GLUE_SDK_MODULES), and the jobs are validated against it.
-const GLUE_VERSION = '5.0';
+// preference: 6.0 is the runtime whose interpreter (Python 3.13) is new enough for the SDK that
+// carries the target service model (see GLUE_SDK_MODULES), and the jobs are validated against it.
+// Moving from 5.0 (Spark 3.5, Python 3.11) to 6.0 (Spark 4.1, Python 3.13) is a major Spark bump;
+// the jobs never create a SparkContext, so only the Python interpreter matters to them.
+const GLUE_VERSION = '6.0';
 
 // The SDK the jobs install at startup. `agent-registry-control` -- the target's service model --
 // first shipped in botocore 1.43.66, which requires Python 3.10 or newer, so the jobs use the Glue
@@ -284,9 +286,10 @@ export class MigrationEngineStack extends Stack {
       '--enable-metrics': 'true',
       // The clients talk to the control planes via modeled boto3 operations, and both service models
       // come from the worker's SDK rather than from this repository, so the worker has to carry
-      // agent-registry-control. No Glue image does: the Python shell runtime is boto3 1.21 and the
-      // Glue 5.0 Spark runtime is boto3 1.34, both older than the release that first shipped the
-      // model. Hence the pin -- see GLUE_SDK_MODULES for why these versions and not others.
+      // agent-registry-control. No Glue image is guaranteed to: the Python shell runtime is boto3 1.21
+      // and the Glue 5.0 Spark runtime is boto3 1.34, both older than the release that first shipped
+      // the model, and the Glue 6.0 image's preinstalled SDK is not pinned to it either. Hence the
+      // pin -- see GLUE_SDK_MODULES for why these versions and not others.
       '--additional-python-modules': GLUE_SDK_MODULES,
       // Glue's own bookmarks are not how this tool resumes. An INCREMENTAL run reads the watermark
       // it wrote to the staging bucket, which an operator can inspect, override with --changed-after

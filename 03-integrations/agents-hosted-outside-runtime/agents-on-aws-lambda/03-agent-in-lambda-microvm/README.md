@@ -20,7 +20,7 @@ on the first request without a per-invocation ADOT bootstrap cost.
 ```
 Caller (invoke.py / any HTTPS client with X-aws-proxy-auth token)
   └── Lambda MicroVM  (per-VM HTTPS endpoint on port 8080)
-        ├── Python 3.11 process (snapshotted at build time, resumes on launch)
+        ├── Python 3.13 process (snapshotted at build time, resumes on launch)
         │     ├── opentelemetry-instrument
         │     │     └── ADOT SDK (aws-opentelemetry-distro >= 0.18.0)
         │     │           └── auto-instruments Strands, boto3, http.server
@@ -44,7 +44,7 @@ credential chain — no static access keys anywhere.
 
 | File | Description |
 |:-----|:------------|
-| `app/Dockerfile` | Container image built inside the MicroVM: al2023-minimal ARM64 + Python 3.11 + ADOT |
+| `app/Dockerfile` | Container image built inside the MicroVM: al2023-minimal ARM64 + Python 3.13 + ADOT |
 | `app/agent.py` | Strands agent + `http.server` on port 8080, MicroVM lifecycle hooks (`/ready`, `/validate`) |
 | `app/entrypoint.sh` | Launches Python under `opentelemetry-instrument` |
 | `app/requirements.txt` | Container-side deps: `aws-opentelemetry-distro`, `strands-agents[otel]`, `boto3` |
@@ -58,7 +58,7 @@ credential chain — no static access keys anywhere.
 
 ## Prerequisites
 
-- Python 3.10+ with **`boto3 >= 1.43.72`** (the version that ships the `lambda-microvms` client)
+- Python 3.13+ with **`boto3 >= 1.43.72`** (the version that ships the `lambda-microvms` client)
 - AWS CLI configured (`aws sts get-caller-identity`)
 - Amazon Bedrock Claude Haiku enabled in your region
 - A region where Lambda MicroVMs are available: `us-east-1`, `us-east-2`, `us-west-2`, `eu-west-1`, `ap-northeast-1`

@@ -6,7 +6,6 @@ Once it has all claim details, it calls `process_claim_tool` which triggers
 the Strands Graph pipeline (Investigation + Memory → Adjudication → Router).
 """
 
-import json
 import logging
 
 from agents.prompts import with_current_date

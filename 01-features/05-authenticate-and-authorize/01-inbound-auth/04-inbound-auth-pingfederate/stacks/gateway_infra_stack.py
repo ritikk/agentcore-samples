@@ -23,7 +23,7 @@ class GatewayInfraStack(Stack):
         self.mcp_echo_fn = lambda_.Function(
             self,
             "McpEchoFn",
-            runtime=lambda_.Runtime.PYTHON_3_12,
+            runtime=lambda_.Runtime.PYTHON_3_13,
             handler="index.handler",
             code=lambda_.Code.from_asset("lambda/mcp_echo"),
             timeout=Duration.seconds(30),

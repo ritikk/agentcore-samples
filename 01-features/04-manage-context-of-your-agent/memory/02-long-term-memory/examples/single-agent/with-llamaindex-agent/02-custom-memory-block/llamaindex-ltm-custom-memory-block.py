@@ -84,7 +84,7 @@
 #
 # ## Prerequisites
 #
-# - Python 3.10+
+# - Python 3.13+
 # - AWS credentials with AgentCore Memory permissions AND Amazon Bedrock model access
 # - IAM permissions: `bedrock-agentcore:CreateMemory`, `:DeleteMemory`, `:GetMemory`,
 #   `:CreateEvent`, `:RetrieveMemoryRecords`

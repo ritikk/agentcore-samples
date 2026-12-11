@@ -72,8 +72,8 @@ _ARCH = {
     "LINUX_X86_64": {"pip_platform": "x86_64-manylinux2014"},
 }[OPERATING_SYSTEM]
 
-PYTHON_RUNTIME = "PYTHON_3_12"
-PYTHON_VERSION = "3.12"
+PYTHON_RUNTIME = "PYTHON_3_13"
+PYTHON_VERSION = "3.13"
 
 # Lifecycle. maxLifetime's ceiling is 1209600s (14 days), and the service
 # requires maxLifetime >= idleInstanceTimeout.

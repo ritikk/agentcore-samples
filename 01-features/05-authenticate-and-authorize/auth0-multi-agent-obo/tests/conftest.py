@@ -8,7 +8,7 @@ authorization, and agent interactions.
 """
 
 import json
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from typing import Any, Dict
 from unittest.mock import Mock
 
@@ -30,7 +30,7 @@ def sample_jwt_payload() -> Dict[str, Any]:
     (RBAC-restricted, user-level). The coordinator reads `permissions` as the
     primary authorization source, falling back to `scope` for non-Auth0 IdPs.
     """
-    now = datetime.utcnow()
+    now = datetime.now(timezone.utc).replace(tzinfo=None)
     return {
         "iss": "https://your-tenant.auth0.com/",
         "sub": "auth0|123456789",
@@ -91,7 +91,7 @@ def profile_only_jwt_claims() -> Dict[str, Any]:
     restricted to profile scopes only. The coordinator must use `permissions`
     (RBAC) and ignore the broader `scope` claim.
     """
-    now = datetime.utcnow()
+    now = datetime.now(timezone.utc).replace(tzinfo=None)
     return {
         "iss": "https://your-tenant.auth0.com/",
         "sub": "auth0|profile-only-user",
@@ -146,7 +146,7 @@ def sample_jwt_token(sample_jwt_payload: Dict[str, Any]) -> str:
 @pytest.fixture
 def expired_jwt_token() -> str:
     """Generate an expired JWT token for testing."""
-    now = datetime.utcnow()
+    now = datetime.now(timezone.utc).replace(tzinfo=None)
     payload = {
         "iss": "https://your-tenant.auth0.com/",
         "sub": "auth0|123456789",
@@ -161,7 +161,7 @@ def expired_jwt_token() -> str:
 @pytest.fixture
 def invalid_audience_token() -> str:
     """Generate a JWT token with invalid audience."""
-    now = datetime.utcnow()
+    now = datetime.now(timezone.utc).replace(tzinfo=None)
     payload = {
         "iss": "https://your-tenant.auth0.com/",
         "sub": "auth0|123456789",

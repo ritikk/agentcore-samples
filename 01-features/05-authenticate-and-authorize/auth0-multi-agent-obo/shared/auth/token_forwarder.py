@@ -5,7 +5,7 @@
 import json
 import base64
 from typing import Optional, Any
-from datetime import datetime
+from datetime import datetime, timezone
 
 from ..models.user_context import UserContext
 
@@ -212,7 +212,7 @@ class TokenForwarder:
                 "source_agent": source_agent,
                 "target_agent": target_agent,
                 "operation": operation,
-                "timestamp": datetime.utcnow().isoformat(),
+                "timestamp": datetime.now(timezone.utc).replace(tzinfo=None).isoformat(),
             },
             "audit": {
                 "user_id": user_context.user_id,
@@ -220,7 +220,7 @@ class TokenForwarder:
                 "source_agent": source_agent,
                 "target_agent": target_agent,
                 "operation": operation,
-                "timestamp": datetime.utcnow().isoformat(),
+                "timestamp": datetime.now(timezone.utc).replace(tzinfo=None).isoformat(),
             },
         }
 

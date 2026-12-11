@@ -64,13 +64,13 @@ LANGUAGE_PRESETS = {
         ),
     },
     "python": {
-        "container": "public.ecr.aws/docker/library/python:3.12-slim",
-        "system_prompt": "You are a helpful coding assistant with access to a Python 3.12 runtime. When asked to write and run code, save it to a file and execute it using the shell.",
+        "container": "public.ecr.aws/docker/library/python:3.13-slim",
+        "system_prompt": "You are a helpful coding assistant with access to a Python 3.13 runtime. When asked to write and run code, save it to a file and execute it using the shell.",
         "message": (
             "Write a Python HTTP server using http.server that listens on port 3000 "
             "and returns JSON with the current time, Python version, OS, and platform info. "
             "Save it to /tmp/server.py. Then test it: start the server in the background, "
-            "make an HTTP request using Python's urllib (the python:3.12-slim image has no "
+            "make an HTTP request using Python's urllib (the python:3.13-slim image has no "
             "curl or wget), and kill the server. Show the output."
         ),
     },

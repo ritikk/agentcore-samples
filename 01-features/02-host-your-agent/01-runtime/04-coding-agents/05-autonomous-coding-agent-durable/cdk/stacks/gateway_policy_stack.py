@@ -15,10 +15,8 @@ The Gateway:
   - Forwards to sandbox only on ALLOW
   - Logs all decisions to CloudWatch for audit
 """
-import os
 
 import aws_cdk as cdk
-from aws_cdk import aws_iam as iam
 from constructs import Construct
 
 
@@ -35,22 +33,6 @@ class GatewayPolicyStack(cdk.Stack):
         **kwargs,
     ) -> None:
         super().__init__(scope, construct_id, **kwargs)
-
-        account = cdk.Stack.of(self).account
-        region = cdk.Stack.of(self).region
-
-        # --- Cedar policies (loaded from file) ---
-        policies_dir = os.path.join(
-            os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
-            "gateway-policies"
-        )
-        gateway_policy_file = os.path.join(policies_dir, "gateway.cedar")
-
-        # Read policy content (will be stored as a stack parameter)
-        policy_content = ""
-        if os.path.exists(gateway_policy_file):
-            with open(gateway_policy_file) as f:
-                policy_content = f.read()
 
         # --- Policy Engine ---
         self.policy_engine = cdk.CfnResource(

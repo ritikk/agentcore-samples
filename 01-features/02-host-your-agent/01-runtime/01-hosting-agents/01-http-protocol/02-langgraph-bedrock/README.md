@@ -32,7 +32,7 @@ The trade-off: **create and update take minutes rather than seconds**, because t
 
 ## Prerequisites
 
-- Python 3.10+ (3.12+ recommended)
+- Python 3.13+
 - [uv](https://docs.astral.sh/uv/getting-started/installation/) installed (for building the arm64 deployment package)
 - AWS CLI configured with credentials
 - boto3 1.43.95 or later — the first public release that models `platformVersion`
@@ -83,7 +83,7 @@ def langgraph_bedrock(payload):
 Test locally:
 
 ```bash
-uv venv --python 3.12
+uv venv --python 3.13
 source .venv/bin/activate
 uv pip install -r requirements.txt
 python agent.py

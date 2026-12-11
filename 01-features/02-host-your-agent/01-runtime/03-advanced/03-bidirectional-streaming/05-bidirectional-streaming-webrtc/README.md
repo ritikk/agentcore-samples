@@ -24,7 +24,7 @@ bedrock-iam-policy.json - Minimal IAM policy for Nova Sonic
 
 ## Requirements
 
-- **Python 3.12+** (required for aws-sdk-bedrock-runtime)
+- **Python 3.13+** (required for aws-sdk-bedrock-runtime)
 - AWS credentials configured
 - **VPC with internet egress** for AgentCore runtime deployment (see setup below)
 
@@ -59,7 +59,7 @@ You'll pass these to `deploy.py` as `--subnets` and `--security-groups` below.
 
 ```bash
 cd agent
-python3.12 -m venv venv
+python3.13 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env  # Edit with your AWS credentials
@@ -186,7 +186,7 @@ The agent needs KVS permissions for TURN server access. See `kvs-iam-policy.json
 ## Troubleshooting
 
 **Python version error** (`Could not find aws-sdk-bedrock-runtime`):
-Use Python 3.12+.
+Use Python 3.13+.
 
 **Audio not working:**
 - Check microphone permissions in browser

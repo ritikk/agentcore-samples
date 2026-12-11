@@ -204,7 +204,7 @@ Open `agentcore/cdk/lib/infra-construct.ts` and add the Lambda following the sam
 ```typescript
 const fraudCheckFn = new lambda.Function(this, 'FraudCheckFn', {
   functionName: 'ClaimsAgent-FraudCheck',
-  runtime: lambda.Runtime.PYTHON_3_12,
+  runtime: lambda.Runtime.PYTHON_3_13,
   handler: 'handler.handler',
   code: lambda.Code.fromAsset(path.join(__dirname, '../../../lambdas/fraud_check')),
   architecture: lambda.Architecture.ARM_64,

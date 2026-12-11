@@ -71,7 +71,7 @@ to an IAM user or role you already hold.
 - **AWS provider >= 6.63.0** (pinned here to `~> 6.69`). The
   `target_configuration.mcp.connector` block does not exist in earlier versions.
 - **AWS CLI** configured with credentials.
-- **Python 3.11+** with `boto3`/`botocore` importable — used for SigV4 signing in the
+- **Python 3.13+** with `boto3`/`botocore` importable — used for SigV4 signing in the
   test client. No other Python dependencies.
 - A Region where the Web Search connector is available: `us-east-1`, `us-east-2`,
   `us-west-2`, `eu-west-1`, `ap-southeast-2`, `ap-northeast-1`, `us-gov-west-1`.

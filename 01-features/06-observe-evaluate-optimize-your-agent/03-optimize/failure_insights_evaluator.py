@@ -191,7 +191,7 @@ if args.generate_traces:
             status_tag = "OK "  # pylint: disable=invalid-name
         # tally any invoke failure (network, throttling, or agent-side) without aborting the
         # batch; these are informational counts, not crashes.
-        except Exception as e:  # noqa: BLE001  # pylint: disable=broad-exception-caught
+        except Exception:  # noqa: BLE001  # pylint: disable=broad-exception-caught
             error_count += 1
             status_tag = "ERR"  # pylint: disable=invalid-name
 
@@ -219,7 +219,7 @@ print("\n" + "=" * 60)
 print("STEP 2: Start Batch Insights")
 print("=" * 60)
 
-now = datetime.now(timezone.utc)  # noqa: UP017 - datetime.UTC requires Python 3.11; this sample supports 3.10+
+now = datetime.now(timezone.utc)  # noqa: UP017 - datetime.UTC requires Python 3.11; kept for consistency with the other samples
 start_time = now - timedelta(days=LOOKBACK_DAYS)
 
 EVAL_NAME = f"HRInsights{uuid.uuid4().hex[:8]}"

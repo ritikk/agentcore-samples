@@ -102,7 +102,7 @@ install_dependencies() {
     # Install dependencies with Lambda-compatible settings
     echo "   Installing dependencies for Lambda runtime..."
     pip install -r lambda/requirements.txt \
-        --python-version 3.12 \
+        --python-version 3.13 \
         --platform manylinux2014_x86_64 \
         --target ./packaging/python \
         --only-binary=:all: \

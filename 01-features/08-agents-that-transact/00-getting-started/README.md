@@ -98,7 +98,7 @@ MPP Tutorial is coming soon !
 
 ## Prerequisites
 
-- Python 3.10+ and AWS CLI configured (`aws sts get-caller-identity`)
+- Python 3.13+ and AWS CLI configured (`aws sts get-caller-identity`)
 - AWS account with access to AgentCore payments, in a supported region: `us-east-1`, `us-west-2`,
   `eu-central-1`, `ap-southeast-2`
 - Node.js 20+ and the AgentCore CLI (`npm install -g @aws/agentcore@0.30.0`) for Tutorials 00, 02, 04, 07

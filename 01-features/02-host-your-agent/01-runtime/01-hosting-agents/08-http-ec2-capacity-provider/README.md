@@ -89,7 +89,7 @@ what your agent gets, so dependencies are vendored for the target platform, not
 for your laptop:
 
 ```bash
-uv pip install --python-platform aarch64-manylinux2014 --python-version 3.12 \
+uv pip install --python-platform aarch64-manylinux2014 --python-version 3.13 \
     --target build/ --only-binary :all: -r requirements.txt
 ```
 
@@ -348,7 +348,7 @@ resp = agentcore.create_agent_runtime(
     agentRuntimeArtifact={
         "codeConfiguration": {                       # zip
             "code": {"s3": {"bucket": BUCKET, "prefix": ZIP_KEY}},
-            "runtime": "PYTHON_3_12",
+            "runtime": "PYTHON_3_13",
             "entryPoint": ["agent.py"],
         }
         # or, for a container:

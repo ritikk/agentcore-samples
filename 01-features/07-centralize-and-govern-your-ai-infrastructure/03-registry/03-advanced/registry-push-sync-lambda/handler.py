@@ -127,7 +127,7 @@ def call_tools_list(mcp_url, token):
     )
     init_resp.raise_for_status()
     session_id = init_resp.headers.get("Mcp-Session-Id")
-    init_result = _parse_sse_json(init_resp.text)
+    _parse_sse_json(init_resp.text)
     print(f"MCP session initialized, session_id={session_id}")
 
     # Step 2: Call tools/list

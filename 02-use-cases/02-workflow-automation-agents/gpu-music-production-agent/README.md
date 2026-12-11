@@ -149,7 +149,7 @@ session
 | **Bedrock model access** | `global.anthropic.claude-sonnet-4-6` enabled in your Region|
 | **`AWS_REGION` set** | Region for deployment |
 | **GPU capacity** | `g6.xlarge` in your Region |
-| **Python 3.10+** | with **boto3/botocore ≥ 1.43.72** |
+| **Python 3.13+** | with **boto3/botocore ≥ 1.43.72** |
 | **[`uv`](https://docs.astral.sh/uv/)** | vendors Linux wheels for both artifact types |
 | **A container CLI** | [Finch](https://runfinch.com/), Docker, nerdctl or Podman. `deploy.py` probes it with `<cli> info` before creating anything |
 | **A default VPC** | or set `CP_SUBNET_ID` and `CP_SECURITY_GROUP_ID` together |
@@ -641,7 +641,7 @@ Every item here is a failure this sample actually hit.
 | `pip install ace-step` fails at metadata generation | The PyPI sdist omits the `requirements.txt` its own `setup.py` reads. Install from a pinned GitHub tarball |
 | 403 `SignatureDoesNotMatch` on a presigned S3 URL | botocore presigned against the global host `bucket.s3.amazonaws.com` while scoping the signature to the Region. Pass `endpoint_url=https://s3.<region>.amazonaws.com` |
 | A 24 s clip fails a "dynamics retained" check | Loudness range needs enough 3 s blocks to mean anything, and a uniform *source* is not the delivery chain's fault. The check is skipped under 30 s and otherwise compared against the pre-delivery measurement |
-| Base image CVEs | `python:3.12-slim` carries the usual base-image findings. Rebuild regularly; under the shared responsibility model, container image currency is yours |
+| Base image CVEs | `python:3.13-slim` carries the usual base-image findings. Rebuild regularly; under the shared responsibility model, container image currency is yours |
 
 ## Finding the logs
 
@@ -715,7 +715,7 @@ gpu-music-production-agent/
 | `audio_dsp.py` | Everything numeric, implemented from the specs to avoid GPL and unlicensed dependencies: ITU-R BS.1770-4 loudness, EBU 3342 loudness range, true peak with 4× oversampling, RBJ biquads, a compressor, a look-ahead limiter, chroma features and subsequence DTW. Validated against EBU Tech 3341 |
 | `model_stack/prepare.py` | Creates the venv on `/mnt/models`, installs CUDA torch and ACE-Step from a pinned GitHub tarball, downloads the weights, copies `generate.py` in beside them. Idempotent — stamps each stage so a resumed session skips finished work |
 | `model_stack/generate.py` | The renderer. Runs under `/mnt/models/venv/bin/python`, not the agent's interpreter, because ACE-Step pins `transformers==4.50.0` and drags in gradio and spacy. Patches `torchaudio.save`/`load` to soundfile, and prints its result as a `__RENDER_RESULT__` JSON line the agent parses |
-| `Dockerfile.composition` | `python:3.12-slim`, zero `RUN` steps. Sets `LD_LIBRARY_PATH=/usr/lib64` — without it torch silently runs on the CPU on a GPU fleet |
+| `Dockerfile.composition` | `python:3.13-slim`, zero `RUN` steps. Sets `LD_LIBRARY_PATH=/usr/lib64` — without it torch silently runs on the CPU on a GPU fleet |
 | `Dockerfile.delivery` | The same, minus the GPU concerns and `model_stack/` |
 | `requirements.txt` | Agent-side only: Strands, the AgentCore SDK, boto3, numpy, scipy, soundfile. **Never** torch — that lives on the volume |
 | `scripts/deploy.py` | IAM roles → S3 bucket → vendor wheels → build and push both images → build and upload the zip → capacity provider → three runtimes. Writes `deployment_state.json`. Creates **no instances** |
@@ -751,7 +751,7 @@ two kinds of artifact, and this sample ships both onto **one** capacity provider
 ```
 
 The container agents are registered with `containerConfiguration.containerUri`; the
-compliance agent with `codeConfiguration.code.s3` plus `runtime: PYTHON_3_12` and
+compliance agent with `codeConfiguration.code.s3` plus `runtime: PYTHON_3_13` and
 `entryPoint: ["compliance_agent.py"]`. Measured **82.0 MB compressed, 235.0 MB
 uncompressed** against service limits of 250 MB and 750 MB. It fits because compliance
 needs numpy and scipy but no torch — the same reason the GPU agent *cannot* be a zip.

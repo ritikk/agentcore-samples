@@ -18,7 +18,7 @@ from boto3.session import Session
 
 AGENT_NAME = "agui_doc_agent"
 PROTOCOL = "AGUI"
-PYTHON_RUNTIME = "PYTHON_3_12"
+PYTHON_RUNTIME = "PYTHON_3_13"
 ENTRY_POINT = "agent.py"
 CODE_FILES = ["agent.py", "requirements.txt"]
 

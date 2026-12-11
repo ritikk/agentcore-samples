@@ -17,7 +17,7 @@ import boto3
 import json
 import os
 import sys
-from datetime import datetime
+from datetime import datetime, timezone
 
 
 def main():
@@ -61,7 +61,7 @@ def main():
         client = boto3.client("bedrock-agentcore", region_name=region)
 
         # Create timestamp
-        timestamp = datetime.utcnow().isoformat() + "Z"
+        timestamp = datetime.now(timezone.utc).replace(tzinfo=None).isoformat() + "Z"
 
         print("📝 Creating memory event with activity preferences...")
 

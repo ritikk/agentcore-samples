@@ -10,7 +10,7 @@ verify the target and inspect the live tool schema and response.
 
 ## Prerequisites
 
-- Python 3.10 or later.
+- Python 3.13 or later.
 - AWS credentials with IAM, Cognito, and AgentCore Gateway permissions.
 - Web Answer availability in `us-east-1`.
 

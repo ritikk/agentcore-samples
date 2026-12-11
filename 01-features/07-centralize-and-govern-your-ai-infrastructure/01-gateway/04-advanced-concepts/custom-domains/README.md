@@ -11,7 +11,7 @@ As organizations deploy AI agents at scale with Amazon Bedrock AgentCore Gateway
 - An Amazon Bedrock AgentCore Gateway — see the [getting started guide](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-quick-start.html).
 - A registered domain and a **Route 53 public hosted zone** for it (see DNS delegation below).
 - [AWS CDK](https://docs.aws.amazon.com/cdk/v2/guide/getting-started.html) CLI and [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html) configured with permissions for CloudFront, Route 53, ACM, WAF, S3, SNS, Secrets Manager, and Lambda.
-- [Python 3.12](https://www.python.org/downloads/)+ and [uv](https://docs.astral.sh/uv/).
+- [Python 3.13](https://www.python.org/downloads/)+ and [uv](https://docs.astral.sh/uv/).
 
 ## Install
 

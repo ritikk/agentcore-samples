@@ -2,7 +2,7 @@ import json
 import boto3
 import logging
 import urllib3
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Dict, Any
 
 logger = logging.getLogger()
@@ -87,7 +87,7 @@ def handler(event: Dict[str, Any], context: Any) -> Dict[str, Any]:
             activity_preferences_json = json.dumps(activity_preferences)
 
             # Get current timestamp
-            timestamp = datetime.utcnow().isoformat() + "Z"
+            timestamp = datetime.now(timezone.utc).replace(tzinfo=None).isoformat() + "Z"
 
             # Initialize the bedrock-agentcore client
             client = boto3.client("bedrock-agentcore", region_name=region)

@@ -709,7 +709,7 @@ python evaluate.py --with-decider --decider-ec2
 What it does:
 1. Creates security groups `DeciderLambdaSG` (Lambda outbound) and `DeciderServerSG` (EC2 inbound TCP 8000) in your default VPC — idempotent, reused on subsequent runs
 2. Creates IAM role `DeciderServerRole` with `AmazonSSMManagedInstanceCore` and an instance profile — idempotent
-3. Launches (or reuses) an EC2 instance tagged `DeciderServer` (m5.xlarge, latest AL2023, user data installs Python 3.11 + strands-decider and starts the server); if a stopped instance is found it is restarted
+3. Launches (or reuses) an EC2 instance tagged `DeciderServer` (m5.xlarge, latest AL2023, user data installs Python 3.13 + strands-decider and starts the server); if a stopped instance is found it is restarted
 4. Attaches `AWSLambdaVPCAccessExecutionRole` to the Lambda execution role — idempotent
 5. Configures the Lambda VPC (same VPC, all subnets, `DeciderLambdaSG`) and extends Lambda timeout to 240 s
 6. Polls via SSM until the Strands Decider server passes a health check (first run ~5–10 min for model download; subsequent starts are fast)
@@ -719,9 +719,9 @@ What it does:
 
 ```bash
 # On the server (AL2023 example):
-dnf install -y python3.11 python3.11-pip
-python3.11 -m pip install strands-decider
-nohup python3.11 -m strands_decider.cli serve \
+dnf install -y python3.13 python3.13-pip
+python3.13 -m pip install strands-decider
+nohup python3.13 -m strands_decider.cli serve \
     StrandsAgents/strands-decider-2B-hobson-v21 \
     --host 0.0.0.0 --port 8000 > /var/log/decider.log 2>&1 &
 ```

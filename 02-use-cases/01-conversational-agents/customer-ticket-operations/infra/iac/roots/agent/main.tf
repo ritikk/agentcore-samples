@@ -141,7 +141,7 @@ resource "aws_iam_role_policy" "ticket_tools" {
 resource "aws_lambda_function" "ticket_tools" {
   function_name    = "${var.name_prefix}_ticket_tools"
   role             = aws_iam_role.ticket_tools.arn
-  runtime          = "python3.12"
+  runtime          = "python3.13"
   architectures    = ["arm64"]
   handler          = "handler.lambda_handler"
   timeout          = 10

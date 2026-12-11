@@ -63,7 +63,7 @@ def build_bundle() -> bytes:
                 "manylinux2014_x86_64",
                 "--only-binary=:all:",
                 "--python-version",
-                "3.12",
+                "3.13",
                 "--target",
                 str(stage),
                 "-r",

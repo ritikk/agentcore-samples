@@ -63,7 +63,7 @@ The OpenAI variant uses the same payload contract. Its thin
 - **Funded wallet** — the instrument from Tutorial 00 has testnet USDC and delegated signing granted ([faucet.circle.com](https://faucet.circle.com/)).
 - **AgentCore CLI** (Node.js 20+): `npm install -g @aws/agentcore@0.30.0`
 - **AWS CDK** (used by `agentcore deploy`): `npm install -g aws-cdk`
-- **Python 3.10+** and AWS CLI configured (`aws sts get-caller-identity`).
+- **Python 3.13+** and AWS CLI configured (`aws sts get-caller-identity`).
 - **OpenAI GPT-5.5 access on Amazon Bedrock** if you deploy the OpenAI variant.
 
 ```bash
@@ -112,7 +112,7 @@ Edit `app/PaymentAgent/pyproject.toml` so its `[project]` dependencies include:
 [project]
 name = "payment-agent"
 version = "0.1.0"
-requires-python = ">=3.10"
+requires-python = ">=3.13"
 dependencies = [
     "bedrock-agentcore[strands-agents]>=1.9.0",
     "strands-agents>=1.0.0",

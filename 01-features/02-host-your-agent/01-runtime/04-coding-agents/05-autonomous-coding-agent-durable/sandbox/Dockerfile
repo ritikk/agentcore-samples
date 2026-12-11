@@ -3,7 +3,7 @@
 #
 # Security: non-root execution (via entrypoint), pinned deps, HEALTHCHECK,
 # minimal attack surface (no curl in final image).
-FROM --platform=linux/arm64 public.ecr.aws/docker/library/python:3.12-slim
+FROM --platform=linux/arm64 public.ecr.aws/docker/library/python:3.13-slim
 
 WORKDIR /app
 

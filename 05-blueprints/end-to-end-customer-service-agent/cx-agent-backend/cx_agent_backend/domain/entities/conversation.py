@@ -1,7 +1,7 @@
 """Domain entities for conversation management."""
 
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timezone
 from enum import Enum
 from typing import Any
 from uuid import UUID, uuid4
@@ -42,7 +42,7 @@ class Message:
             id=uuid4(),
             content=content,
             role=MessageRole.USER,
-            timestamp=datetime.utcnow(),
+            timestamp=datetime.now(timezone.utc).replace(tzinfo=None),
             metadata=metadata or {},
         )
 
@@ -55,7 +55,7 @@ class Message:
             id=uuid4(),
             content=content,
             role=MessageRole.ASSISTANT,
-            timestamp=datetime.utcnow(),
+            timestamp=datetime.now(timezone.utc).replace(tzinfo=None),
             metadata=metadata or {},
         )
 
@@ -80,7 +80,7 @@ class Conversation:
         conversation_id: UUID | None = None,
     ) -> "Conversation":
         """Create a new conversation."""
-        now = datetime.utcnow()
+        now = datetime.now(timezone.utc).replace(tzinfo=None)
         return cls(
             id=conversation_id or uuid4(),
             user_id=user_id,
@@ -94,14 +94,14 @@ class Conversation:
     def add_message(self, message: Message) -> None:
         """Add a message to the conversation."""
         self.messages.append(message)
-        self.updated_at = datetime.utcnow()
+        self.updated_at = datetime.now(timezone.utc).replace(tzinfo=None)
 
     def complete(self) -> None:
         """Mark conversation as completed."""
         self.status = ConversationStatus.COMPLETED
-        self.updated_at = datetime.utcnow()
+        self.updated_at = datetime.now(timezone.utc).replace(tzinfo=None)
 
     def fail(self) -> None:
         """Mark conversation as failed."""
         self.status = ConversationStatus.FAILED
-        self.updated_at = datetime.utcnow()
+        self.updated_at = datetime.now(timezone.utc).replace(tzinfo=None)

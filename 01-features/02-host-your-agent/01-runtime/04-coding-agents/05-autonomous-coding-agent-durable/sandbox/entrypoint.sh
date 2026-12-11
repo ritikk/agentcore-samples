@@ -5,6 +5,6 @@
 if [ -d "/mnt/workspace" ]; then
   chown -R 1000:1000 /mnt/workspace 2>/dev/null || true
 fi
-# Python image has `python`; Swift (Ubuntu) image has `python3`. Prefer whichever exists.
+# Both images put a Python 3.13 `python` first on PATH; fall back to `python3`.
 PY=$(command -v python || command -v python3)
 exec su -s /bin/bash sbx -c "$PY /app/app.py"

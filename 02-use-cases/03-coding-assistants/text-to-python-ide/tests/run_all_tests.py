@@ -104,8 +104,8 @@ class TestRunner:
 
         # Check dependencies
         try:
-            import strands
-            import bedrock_agentcore
+            import strands  # noqa: F401
+            import bedrock_agentcore  # noqa: F401
 
             print("✅ Core dependencies available")
         except ImportError as e:
@@ -270,7 +270,7 @@ print(f"2 + 2 = {result}")
             from bedrock_agentcore.tools.code_interpreter_client import code_session
 
             with code_session("us-east-1") as code_client:
-                response = code_client.invoke(
+                code_client.invoke(
                     "executeCode",
                     {"code": 'print("AgentCore test successful")', "language": "python", "clearContext": True},
                 )

@@ -17,7 +17,7 @@ import logging
 import os
 import sys
 import time
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import List
 
@@ -84,7 +84,7 @@ def _make_client():
 
 
 def _new_session_id(scenario: str) -> str:
-    ts = datetime.utcnow().strftime("%Y%m%d-%H%M%S")
+    ts = datetime.now(timezone.utc).replace(tzinfo=None).strftime("%Y%m%d-%H%M%S")
     sid = f"mt-eval-{scenario}-{ts}-1234567"
     # Runtime requires ≥ 33 characters
     assert len(sid) >= 33, f"session id too short: {sid!r}"

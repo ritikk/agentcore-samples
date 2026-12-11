@@ -106,7 +106,7 @@
 #
 # ## Prerequisites
 #
-# - Python 3.10+
+# - Python 3.13+
 # - AWS credentials with AgentCore Memory permissions AND Amazon Bedrock model access
 # - Access to the Claude Sonnet 4.6 model in Amazon Bedrock (request it in the Bedrock
 #   console under *Model access*, in your chosen region)

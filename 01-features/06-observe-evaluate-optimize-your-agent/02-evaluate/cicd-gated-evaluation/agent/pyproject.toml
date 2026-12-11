@@ -1,7 +1,7 @@
 [project]
 name = "assistant-agent"
 version = "0.1.0"
-requires-python = ">=3.12"
+requires-python = ">=3.13"
 # Versions pinned exactly — see mcp-server/pyproject.toml for rationale.
 dependencies = [
     "strands-agents[otel]==1.28.0",

@@ -15,7 +15,7 @@ from boto3.session import Session
 
 AGENT_NAME = "streaming_agent"
 PROTOCOL = "HTTP"
-PYTHON_RUNTIME = "PYTHON_3_12"
+PYTHON_RUNTIME = "PYTHON_3_13"
 ENTRY_POINT = "agent.py"
 CODE_FILES = ["agent.py", "requirements.txt"]
 

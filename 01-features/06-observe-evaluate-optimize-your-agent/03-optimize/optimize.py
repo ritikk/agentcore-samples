@@ -711,7 +711,7 @@ print("\n" + "=" * 60)
 print("STEP 5a: System Prompt Recommendation")
 print("=" * 60)
 
-now = datetime.now(timezone.utc)  # noqa: UP017 - datetime.UTC requires Python 3.11; this sample supports 3.10+
+now = datetime.now(timezone.utc)  # noqa: UP017 - datetime.UTC requires Python 3.11; kept for consistency with the other samples
 start_dt = now - timedelta(days=7)
 
 # Trace source for the system prompt recommendation:
@@ -1110,7 +1110,7 @@ for i, prompt in enumerate(GW_PROMPTS):
         print(f"  [{i + 1:2d}] ERR {e}")
     time.sleep(1)
 
-bundle_last_request_at = datetime.now(timezone.utc)  # noqa: UP017 - datetime.UTC requires Python 3.11; this sample supports 3.10+
+bundle_last_request_at = datetime.now(timezone.utc)  # noqa: UP017 - datetime.UTC requires Python 3.11; kept for consistency with the other samples
 print(f"\nGateway traffic: success={success}, fail={fail}")
 
 # 7f: Poll for A/B test results
@@ -1376,7 +1376,7 @@ for i, prompt in enumerate(TARGET_PROMPTS):
         print(f"  [{i + 1:2d}] ERR {e}")
     time.sleep(1)
 
-target_last_request_at = datetime.now(timezone.utc)  # noqa: UP017 - datetime.UTC requires Python 3.11; this sample supports 3.10+
+target_last_request_at = datetime.now(timezone.utc)  # noqa: UP017 - datetime.UTC requires Python 3.11; kept for consistency with the other samples
 print(f"\nTarget traffic: success={success}, fail={fail}")
 
 # 8f: Poll for target A/B results. The n= values show how the gateway split

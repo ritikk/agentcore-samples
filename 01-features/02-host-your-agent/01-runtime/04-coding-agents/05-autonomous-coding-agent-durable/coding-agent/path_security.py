@@ -9,7 +9,7 @@ import sys
 
 # Add shared module to path
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "shared_libs"))
-from shared.validation import validate_ticket_id, validate_path_within_base, ValidationError
+from shared.validation import validate_ticket_id, ValidationError
 
 
 MOUNT_BASE = os.environ.get("MOUNT_PATH", "/mnt/shared")

@@ -212,7 +212,7 @@ agentcore deploy
 
 ## Prerequisites
 
-- Python 3.10+
+- Python 3.13+
 - AWS CLI installed and configured with credentials
 - Permissions for: `bedrock-agentcore:*`, `bedrock-agentcore-control:*`, `logs:*`, `iam:CreateRole`, `iam:PutRolePolicy`, `iam:PassRole`, `s3:CreateBucket`, `s3:PutObject`, `bedrock:InvokeModel`
 

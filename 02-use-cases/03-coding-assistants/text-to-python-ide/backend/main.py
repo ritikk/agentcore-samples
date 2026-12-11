@@ -491,51 +491,6 @@ def execute_chart_code_direct(code: str, session_files: list = None) -> tuple[st
         return f"Direct execution failed: {str(e)}", []
 
 
-def detect_chart_code(code: str) -> bool:
-    """Detect if code contains interactive elements like input() calls"""
-    interactive_patterns = [
-        "input(",
-        "raw_input(",
-        "sys.stdin.read",
-        "getpass.getpass",
-    ]
-
-    code_lower = code.lower()
-    return any(pattern in code_lower for pattern in interactive_patterns)
-
-
-def prepare_interactive_code(code: str, inputs: List[str]) -> str:
-    """Prepare code for execution with pre-provided inputs"""
-    if not inputs:
-        return code
-
-    # Create a mock input function that uses pre-provided inputs
-    input_setup = f"""
-# Interactive input simulation
-_provided_inputs = {inputs}
-_input_index = 0
-
-def input(prompt=''):
-    global _input_index, _provided_inputs
-    if prompt:
-        print(prompt, end='')
-    if _input_index < len(_provided_inputs):
-        response = _provided_inputs[_input_index]
-        _input_index += 1
-        print(response)  # Echo the input
-        return response
-    else:
-        print("No more inputs provided")
-        return ""
-
-# Override built-in input
-__builtins__['input'] = input
-
-"""
-
-    return input_setup + "\n" + code
-
-
 def extract_text_from_agent_result(agent_result) -> str:
     """Extract clean text content from Strands-Agents AgentResult object"""
     if not agent_result:
@@ -1035,7 +990,7 @@ def initialize_agents():
 
         # Test AgentCore availability
         with code_session(aws_region) as test_client:
-            test_response = test_client.invoke(
+            test_client.invoke(
                 "executeCode",
                 {
                     "code": "print('AgentCore initialization test successful')",

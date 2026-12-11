@@ -4,7 +4,7 @@ echo "Setting up AgentCore Code Interpreter Application..."
 
 # Check if Python is installed
 if ! command -v python3 &> /dev/null; then
-    echo "Python 3 is required but not installed. Please install Python 3.8 or higher."
+    echo "Python 3 is required but not installed. Please install Python 3.13 or higher."
     exit 1
 fi
 

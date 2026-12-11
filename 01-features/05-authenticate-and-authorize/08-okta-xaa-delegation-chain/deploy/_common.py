@@ -312,7 +312,7 @@ def ensure_lambda(lam, name: str, code: bytes, role_arn: str, handler: str, envv
     try:
         arn = lam.create_function(
             FunctionName=name,
-            Runtime="python3.12",
+            Runtime="python3.13",
             Role=role_arn,
             Handler=handler,
             Code={"ZipFile": code},

@@ -16,7 +16,6 @@ Safe to run multiple times (idempotent).
 
 import argparse
 import json
-import sys
 from pathlib import Path
 
 import boto3

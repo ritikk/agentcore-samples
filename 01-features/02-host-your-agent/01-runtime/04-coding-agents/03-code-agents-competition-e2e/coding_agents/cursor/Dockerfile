@@ -1,8 +1,8 @@
 FROM public.ecr.aws/amazonlinux/amazonlinux:2023
 
 RUN dnf install -y --allowerasing \
-    git curl python3 python3-pip jq tar gzip bzip2 nodejs npm findutils awscli \
-    && dnf clean all
+    git curl python3.13 python3.13-pip jq tar gzip bzip2 nodejs npm findutils awscli \
+    && ln -sf /usr/bin/python3.13 /usr/local/bin/python3 && dnf clean all
 
 # Cursor CLI — official installer
 RUN curl https://cursor.com/install -fsS | bash && \
@@ -24,7 +24,7 @@ RUN CURSOR_DIR=$(find /root/.local/share/cursor-agent/versions -mindepth 1 -maxd
 
 RUN useradd -m -d /home/agent -u 1000 agent
 
-RUN pip3 install --quiet boto3
+RUN python3.13 -m pip install --quiet boto3
 
 COPY --chown=agent:agent healthcheck.py /app/healthcheck.py
 COPY run.sh /app/run.sh
@@ -43,4 +43,4 @@ WORKDIR /app
 EXPOSE 8080
 USER agent
 
-CMD ["python3", "/app/healthcheck.py"]
+CMD ["python3.13", "/app/healthcheck.py"]

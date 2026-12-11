@@ -95,7 +95,7 @@ def fetch_source(root: Path, stamps: Stamps) -> Path:
             target = (src_root / member.name).resolve()
             if not str(target).startswith(str(src_root.resolve())):
                 raise RuntimeError(f"unsafe tar member {member.name!r}")
-        tf.extractall(src_root)
+        tf.extractall(src_root, filter="data")
     archive.unlink(missing_ok=True)
 
     if not (expected / "setup.py").exists():

@@ -1,6 +1,6 @@
 # Support agent image for AgentCore Runtime. Built by CodeBuild (ARM64) from the repo's src/ dir;
 # never built on a laptop. AgentCore Runtime requires linux/arm64 and port 8080.
-FROM public.ecr.aws/docker/library/python:3.12-slim
+FROM public.ecr.aws/docker/library/python:3.13-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 WORKDIR /app

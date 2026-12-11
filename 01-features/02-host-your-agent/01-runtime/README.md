@@ -24,7 +24,7 @@ Amazon Bedrock AgentCore runtime is a secure, serverless hosting environment for
 
 ## Prerequisites
 
-- Python 3.12+
+- Python 3.13+
 - [uv](https://docs.astral.sh/uv/getting-started/installation/) installed (for building arm64 deployment packages)
 - AWS account with Bedrock AgentCore access
 - AWS CLI configured with credentials
@@ -136,7 +136,7 @@ resp = control.create_agent_runtime(
     agentRuntimeArtifact={
         "codeConfiguration": {
             "code": {"s3": {"bucket": "my-bucket", "prefix": "my-agent/code.zip"}},
-            "runtime": "PYTHON_3_12",
+            "runtime": "PYTHON_3_13",
             "entryPoint": ["agent.py"],
         }
     },

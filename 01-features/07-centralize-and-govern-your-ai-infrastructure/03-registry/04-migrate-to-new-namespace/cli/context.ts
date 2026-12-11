@@ -195,7 +195,7 @@ export function pythonBin(): string {
     }
   }
   throw new CliError(
-    'This tool needs Python 3.10+ with boto3 1.43.66 or newer, which is how it talks to both\n' +
+    'This tool needs Python 3.13+ with boto3 1.43.66 or newer, which is how it talks to both\n' +
       '  registry APIs. Older SDKs have no model for the target control plane, so a load would fail\n' +
       "  part-way through with UnknownServiceError: 'agent-registry-control'.\n" +
       `  Tried: ${problems.join('; ')}\n` +

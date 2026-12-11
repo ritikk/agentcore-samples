@@ -268,13 +268,13 @@ cd src/lambda
 # Create Lambda layer for fpdf2
 
 aws lambda publish-layer-version --layer-name fpdf2-layer \
-  --zip-file fileb://fpdf-layer.zip --compatible-runtimes python3.11
+  --zip-file fileb://fpdf-layer.zip --compatible-runtimes python3.13
 
 # Deploy Lambda function
 
 zip function.zip evaluate_interview.py
 aws lambda create-function --function-name EvaluateInterview \
-  --runtime python3.11 --handler evaluate_interview.lambda_handler \
+  --runtime python3.13 --handler evaluate_interview.lambda_handler \
   --zip-file fileb://function.zip --role <LAMBDA_ROLE_ARN> \
   --layers <LAYER_ARN> --timeout 60 --memory-size 512
 

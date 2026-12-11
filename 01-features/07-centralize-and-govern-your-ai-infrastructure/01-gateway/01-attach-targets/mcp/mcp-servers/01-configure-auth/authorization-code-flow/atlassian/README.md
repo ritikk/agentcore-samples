@@ -9,7 +9,7 @@ Atlassian differs from a hand-created OAuth app in one important way: its author
 
 ## Prerequisites
 
-- Python 3.12+ and [uv](https://docs.astral.sh/uv/getting-started/installation/).
+- Python 3.13+ and [uv](https://docs.astral.sh/uv/getting-started/installation/).
 - `boto3`/`botocore` **≥ 1.43.88** — the first release whose `bedrock-agentcore-control` model carries the consent-portal operations. `uv run` installs this from [`pyproject.toml`](../pyproject.toml); nothing extra to do.
 - The [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli) (`az`), logged in to a **Microsoft Entra ID** tenant where you can register applications — or the equivalent for whichever IdP you choose in Steps 1–2.
 - A Microsoft Entra ID tenant with **at least one active test user** who can sign in to the portal.

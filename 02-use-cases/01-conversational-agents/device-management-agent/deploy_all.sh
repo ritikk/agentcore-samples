@@ -27,7 +27,7 @@
 #
 # PREREQUISITES:
 #   - AWS CLI installed and configured
-#   - Python 3.8+ installed
+#   - Python 3.13+ installed
 #   - pip package manager
 #   - Valid AWS credentials with appropriate permissions
 #   - .env files configured in gateway/ and agent-runtime/ directories
@@ -97,7 +97,7 @@ fi
 
 # Check for Python
 if ! command_exists python; then
-  echo "Error: Python is not installed. Please install Python 3.8 or higher."
+  echo "Error: Python is not installed. Please install Python 3.13 or higher."
   exit 1
 fi
 
@@ -274,7 +274,7 @@ fi
 # Update Dockerfile with OpenTelemetry configuration
 echo "Updating Dockerfile with OpenTelemetry configuration..."
 cat > Dockerfile << 'EOF'
-FROM public.ecr.aws/docker/library/python:3.12-slim
+FROM public.ecr.aws/docker/library/python:3.13-slim
 WORKDIR /app
 
 # Copy entire project (respecting .dockerignore)
@@ -310,7 +310,7 @@ USER bedrock_agentcore
 EXPOSE 8080
 
 # Use OpenTelemetry instrumentation to run the application
-CMD ["opentelemetry-instrument", "python3.12", "-m", "strands-agent-runtime"]
+CMD ["opentelemetry-instrument", "python3.13", "-m", "strands-agent-runtime"]
 EOF
 
 # Update .bedrock_agentcore.yaml to ensure observability is enabled

@@ -32,7 +32,7 @@ PROTOCOL = "HTTP"
 # exists. Filesystem work at import raises PermissionError and kills the build.
 # See the README for the verification and the safe pattern.
 PLATFORM_VERSION = "V2"
-PYTHON_RUNTIME = "PYTHON_3_12"
+PYTHON_RUNTIME = "PYTHON_3_13"
 ENTRY_POINT = "agent.py"
 CODE_FILES = ["agent.py", "requirements.txt"]
 

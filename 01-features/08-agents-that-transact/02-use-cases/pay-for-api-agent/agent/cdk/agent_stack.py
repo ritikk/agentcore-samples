@@ -152,7 +152,7 @@ class AgentCorePaymentsBuyerAgentStack(Stack):
             self,
             "BuildTriggerFn",
             function_name="pay-for-api-agent-build-trigger",
-            runtime=aws_lambda.Runtime.PYTHON_3_12,
+            runtime=aws_lambda.Runtime.PYTHON_3_13,
             handler="index.handler",
             role=build_trigger_role,
             timeout=Duration.minutes(15),

@@ -34,7 +34,7 @@ INSTRUMENT_ID = os.environ["INSTRUMENT_ID"]
 
 print(f"  Manager: {PAYMENT_MANAGER_ARN}")
 print(f"  Instrument: {INSTRUMENT_ID}")
-print(f"  Network: Tempo Moderato testnet (chain 42431)\n")
+print("  Network: Tempo Moderato testnet (chain 42431)\n")
 
 # -- Payment session + plugin ------------------------------------------------
 from bedrock_agentcore.payments import PaymentManager

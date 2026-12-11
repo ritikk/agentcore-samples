@@ -105,7 +105,7 @@ Resources:
     Type: AWS::Lambda::Function
     Properties:
       FunctionName: !Sub '${StackPrefix}-create-review'
-      Runtime: python3.12
+      Runtime: python3.13
       Handler: create_review.handler
       Role: !GetAtt LambdaExecutionRole.Arn
       Code: lambdas/create_review/
@@ -119,7 +119,7 @@ Resources:
     Type: AWS::Lambda::Function
     Properties:
       FunctionName: !Sub '${StackPrefix}-list-reviews'
-      Runtime: python3.12
+      Runtime: python3.13
       Handler: list_reviews.handler
       Role: !GetAtt LambdaExecutionRole.Arn
       Code: lambdas/list_reviews/
@@ -133,7 +133,7 @@ Resources:
     Type: AWS::Lambda::Function
     Properties:
       FunctionName: !Sub '${StackPrefix}-get-review'
-      Runtime: python3.12
+      Runtime: python3.13
       Handler: get_review.handler
       Role: !GetAtt LambdaExecutionRole.Arn
       Code: lambdas/get_review/
@@ -147,7 +147,7 @@ Resources:
     Type: AWS::Lambda::Function
     Properties:
       FunctionName: !Sub '${StackPrefix}-resolve-review'
-      Runtime: python3.12
+      Runtime: python3.13
       Handler: resolve_review.handler
       Role: !GetAtt LambdaExecutionRole.Arn
       Code: lambdas/resolve_review/

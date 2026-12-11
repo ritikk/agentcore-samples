@@ -164,7 +164,7 @@ def create_device_setting(device_id, setting_key, setting_value, last_updated=No
     table = dynamodb.Table(DEVICE_SETTINGS_TABLE)
 
     if not last_updated:
-        last_updated = datetime.datetime.utcnow()
+        last_updated = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
 
     item = {
         "device_id": device_id,
@@ -193,7 +193,7 @@ def create_wifi_network(network_data):
     if "last_updated" in network_data and network_data["last_updated"]:
         network_data["last_updated"] = datetime_to_iso(network_data["last_updated"])
     else:
-        network_data["last_updated"] = datetime_to_iso(datetime.datetime.utcnow())
+        network_data["last_updated"] = datetime_to_iso(datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None))
 
     # Convert float to Decimal for DynamoDB
     if "signal_strength" in network_data and network_data["signal_strength"] is not None:
@@ -216,7 +216,7 @@ def create_user(user_data):
     if "created_at" in user_data and user_data["created_at"]:
         user_data["created_at"] = datetime_to_iso(user_data["created_at"])
     else:
-        user_data["created_at"] = datetime_to_iso(datetime.datetime.utcnow())
+        user_data["created_at"] = datetime_to_iso(datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None))
 
     if "last_login" in user_data and user_data["last_login"]:
         user_data["last_login"] = datetime_to_iso(user_data["last_login"])
@@ -231,7 +231,7 @@ def create_user_activity(user_id, activity_type, description=None, ip_address=No
     table = dynamodb.Table(USER_ACTIVITIES_TABLE)
 
     if not timestamp:
-        timestamp = datetime.datetime.utcnow()
+        timestamp = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
 
     timestamp_str = datetime_to_iso(timestamp)
 

@@ -49,7 +49,6 @@ import time
 import uuid
 from pathlib import Path
 
-import boto3
 import botocore.exceptions
 
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))

@@ -1,6 +1,7 @@
 FROM public.ecr.aws/amazonlinux/amazonlinux:2023
 
-RUN dnf install -y --allowerasing git curl nodejs npm python3 python3-pip jq tar gzip unzip which findutils && dnf clean all
+RUN dnf install -y --allowerasing git curl nodejs npm python3.13 python3.13-pip jq tar gzip unzip which findutils \
+    && ln -sf /usr/bin/python3.13 /usr/local/bin/python3 && dnf clean all
 
 RUN npm install -g typescript ts-node
 
@@ -14,7 +15,7 @@ RUN curl -fsSL https://opencode.ai/install | bash || true
 USER root
 
 # boto3 + awscurl for AgentCore MCP tool calls
-RUN pip3 install --quiet boto3 awscurl
+RUN python3.13 -m pip install --quiet boto3 awscurl
 
 COPY --chown=agent:agent healthcheck.py /app/healthcheck.py
 COPY run.sh /app/run.sh
@@ -37,4 +38,4 @@ WORKDIR /app
 EXPOSE 8080
 USER agent
 
-CMD ["python3", "/app/healthcheck.py"]
+CMD ["python3.13", "/app/healthcheck.py"]

@@ -34,7 +34,7 @@ def setup_telemetry():
 
     try:
         from opentelemetry import trace as trace_api
-        from strands.telemetry.config import StrandsTelemetry, get_otel_resource, SDKTracerProvider
+        from strands.telemetry.config import StrandsTelemetry, get_otel_resource, SDKTracerProvider  # noqa: F401
 
         # Create a TracerProvider with X-Ray ID generator for CloudWatch correlation
         resource = get_otel_resource()

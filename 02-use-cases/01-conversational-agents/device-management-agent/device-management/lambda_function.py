@@ -185,7 +185,7 @@ def update_wifi_network(device_id, network_id, update_data):
     if "last_updated" in update_data and update_data["last_updated"]:
         update_data["last_updated"] = datetime_to_iso(update_data["last_updated"])
     else:
-        update_data["last_updated"] = datetime_to_iso(datetime.datetime.utcnow())
+        update_data["last_updated"] = datetime_to_iso(datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None))
 
     # Convert float to Decimal for DynamoDB
     if "signal_strength" in update_data and update_data["signal_strength"] is not None:

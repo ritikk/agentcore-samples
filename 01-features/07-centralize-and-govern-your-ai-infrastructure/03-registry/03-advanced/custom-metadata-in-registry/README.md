@@ -70,7 +70,7 @@ Only `payments-ledger-mcp` passes the approval checks and the consumer's filters
 
 ## Prerequisites
 
-- Python 3.11 or later
+- Python 3.13 or later
 - AWS credentials (default profile) with these permissions:
 
   | Service | Permissions |

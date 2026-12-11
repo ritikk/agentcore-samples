@@ -246,7 +246,7 @@ class MCPServerStack(Stack):
             self,
             "CodeBuildTriggerFunction",
             function_name=f"{self.stack_name}-codebuild-trigger",
-            runtime=lambda_.Runtime.PYTHON_3_9,
+            runtime=lambda_.Runtime.PYTHON_3_13,
             handler="build_trigger_lambda.handler",
             code=lambda_.Code.from_asset(os.path.join(os.path.dirname(__file__), "infra_utils")),
             timeout=Duration.minutes(15),
@@ -259,7 +259,7 @@ class MCPServerStack(Stack):
             self,
             "CognitoPasswordSetterFunction",
             function_name=f"{self.stack_name}-cognito-password-setter",
-            runtime=lambda_.Runtime.PYTHON_3_9,
+            runtime=lambda_.Runtime.PYTHON_3_13,
             handler="index.handler",
             timeout=Duration.minutes(5),
             role=custom_resource_role,
@@ -374,7 +374,7 @@ if __name__ == "__main__":
 EOF""",
                                 # Create Dockerfile
                                 """cat > Dockerfile << 'EOF'
-FROM public.ecr.aws/docker/library/python:3.11-slim
+FROM public.ecr.aws/docker/library/python:3.13-slim
 WORKDIR /app
 
 COPY requirements.txt requirements.txt

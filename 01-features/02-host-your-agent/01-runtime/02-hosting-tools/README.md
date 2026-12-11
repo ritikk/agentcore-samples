@@ -52,7 +52,7 @@ control.create_agent_runtime(
     agentRuntimeArtifact={
         "codeConfiguration": {
             "code": {"s3": {"bucket": "my-bucket", "prefix": "my-server/code.zip"}},
-            "runtime": "PYTHON_3_12",
+            "runtime": "PYTHON_3_13",
             "entryPoint": ["mcp_server.py"],  # ← your MCP server file
         }
     },

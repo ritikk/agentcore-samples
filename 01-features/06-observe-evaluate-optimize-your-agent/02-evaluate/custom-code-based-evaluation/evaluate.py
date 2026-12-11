@@ -237,7 +237,7 @@ def _make_zip(source_dir: str) -> bytes:
             check=True,
         )
 
-        print("    Bundling pydantic (Linux x86_64 Python 3.12) ...")
+        print("    Bundling pydantic (Linux x86_64 Python 3.13) ...")
         subprocess.run(
             [
                 sys.executable,
@@ -252,7 +252,7 @@ def _make_zip(source_dir: str) -> bytes:
                 "--implementation",
                 "cp",
                 "--python-version",
-                "312",
+                "313",
                 "--only-binary=:all:",
                 "--quiet",
             ],
@@ -308,7 +308,7 @@ def _deploy_lambda(function_name: str, source_dir: str, timeout_s: int = 60) -> 
         print("  Creating new function ...")
         resp = lambda_client.create_function(
             FunctionName=function_name,
-            Runtime="python3.12",
+            Runtime="python3.13",
             Role=LAMBDA_ROLE_ARN,
             Handler="lambda_function.lambda_handler",
             Code={"ZipFile": zip_bytes},
@@ -882,7 +882,7 @@ if args.with_jev:
                 print("  Creating new function ...")
                 resp = lambda_client.create_function(
                     FunctionName=function_name,
-                    Runtime="python3.12",
+                    Runtime="python3.13",
                     Role=LAMBDA_ROLE_ARN,
                     Handler="lambda_function.lambda_handler",
                     Code={"ZipFile": zip_bytes},
@@ -1096,7 +1096,7 @@ if args.with_decider:
                 print("  Creating new function ...")
                 resp = lambda_client.create_function(
                     FunctionName=function_name,
-                    Runtime="python3.12",
+                    Runtime="python3.13",
                     Role=LAMBDA_ROLE_ARN,
                     Handler="lambda_function.lambda_handler",
                     Code={"ZipFile": zip_bytes},
@@ -1251,12 +1251,12 @@ if args.with_decider:
             )["Parameter"]["Value"]
             print(f"  Launching EC2 (AMI={_ami_id}, type=m5.xlarge) ...")
 
-            # User data: install Python 3.11 + strands-decider, start server
+            # User data: install Python 3.13 + strands-decider, start server
             _user_data_script = b"""#!/bin/bash
 set -e
-dnf install -y python3.11 python3.11-pip
-python3.11 -m pip install strands-decider
-nohup python3.11 -m strands_decider.cli serve \\
+dnf install -y python3.13 python3.13-pip
+python3.13 -m pip install strands-decider
+nohup python3.13 -m strands_decider.cli serve \\
     StrandsAgents/strands-decider-2B-hobson-v21 \\
     --host 0.0.0.0 --port 8000 \\
     > /var/log/decider.log 2>&1 &

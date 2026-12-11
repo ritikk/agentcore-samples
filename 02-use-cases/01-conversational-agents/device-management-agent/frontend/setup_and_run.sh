@@ -16,7 +16,7 @@
 #
 #   2. Local Python Deployment:
 #      - Uses virtual environment (venv)
-#      - Python 3.12 recommended (falls back to Python 3.x)
+#      - Python 3.13 recommended (falls back to Python 3.x)
 #      - Manual dependency installation via pip
 #      - Development mode with auto-reload
 #
@@ -27,7 +27,7 @@
 #   - .env file configured (created from .env.example if missing)
 #
 #   Local Python Deployment:
-#   - Python 3.8+ installed (3.12 recommended)
+#   - Python 3.13+ installed
 #   - pip package manager
 #   - .env file configured
 #
@@ -92,7 +92,7 @@
 #   - Local deployment is better for development
 #   - Script exits after creating .env file (requires manual configuration)
 #   - Python version detection with fallback support
-#   - Supports both Python 3.12 and earlier versions
+#   - Prefers Python 3.13, falls back to the default python3
 #
 ################################################################################
 
@@ -138,22 +138,22 @@ run_with_docker() {
 run_locally() {
     echo "🐍 Using local Python deployment..."
     
-    # Check if Python 3.12 is installed
-    if command -v python3.12 &>/dev/null; then
-        echo "✅ Python 3.12 found"
-        PYTHON_CMD=python3.12
+    # Check if Python 3.13 is installed
+    if command -v python3.13 &>/dev/null; then
+        echo "✅ Python 3.13 found"
+        PYTHON_CMD=python3.13
     elif command -v python3 &>/dev/null; then
         PYTHON_VERSION=$(python3 --version | cut -d' ' -f2)
         echo "🔍 Found Python $PYTHON_VERSION"
-        if [[ "$PYTHON_VERSION" == 3.12* ]]; then
-            echo "✅ Python 3.12 found"
+        if [[ "$PYTHON_VERSION" == 3.13* ]]; then
+            echo "✅ Python 3.13 found"
             PYTHON_CMD=python3
         else
-            echo "⚠️  Warning: Python 3.12 is recommended, but using $PYTHON_VERSION"
+            echo "⚠️  Warning: Python 3.13 is recommended, but using $PYTHON_VERSION"
             PYTHON_CMD=python3
         fi
     else
-        echo "❌ Python 3.12 not found. Please install Python 3.12"
+        echo "❌ Python 3.13 not found. Please install Python 3.13"
         exit 1
     fi
 

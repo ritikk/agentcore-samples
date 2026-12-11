@@ -3,7 +3,7 @@
 """User context model for AgentCore Identity."""
 
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Any
 
 
@@ -73,7 +73,7 @@ class UserContext:
 
         # Extract token expiry
         exp_timestamp = claims.get("exp", 0)
-        token_expiry = datetime.utcfromtimestamp(exp_timestamp) if exp_timestamp else datetime.utcnow()
+        token_expiry = datetime.fromtimestamp(exp_timestamp, tz=timezone.utc).replace(tzinfo=None) if exp_timestamp else datetime.now(timezone.utc).replace(tzinfo=None)
 
         return cls(
             user_id=user_id,
@@ -102,4 +102,4 @@ class UserContext:
 
     def is_token_expired(self) -> bool:
         """Check if the token has expired."""
-        return datetime.utcnow() > self.token_expiry
+        return datetime.now(timezone.utc).replace(tzinfo=None) > self.token_expiry

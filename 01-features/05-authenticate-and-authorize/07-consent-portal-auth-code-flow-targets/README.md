@@ -100,7 +100,7 @@ discovery document, so `CreateConsentPortal` rejects it as a primary IdP.
 
 | Requirement | Why |
 | :--- | :--- |
-| Python 3.10+ | The scripts and the BFF |
+| Python 3.13+ | The scripts and the BFF |
 | **boto3/botocore ≥ 1.43.88** | First release whose `bedrock-agentcore-control` model carries the consent-portal operations. On anything older every call fails with `'BedrockAgentCoreControlPlaneFrontingLayer' object has no attribute 'create_consent_portal'`, which reads like a missing feature rather than a stale SDK. The scripts check and tell you. |
 | Node.js 20+ and `@aws/agentcore` (`npm install -g @aws/agentcore@0.30.0`) | Deploys the runtime |
 | AWS CDK 2.x (`npm install -g aws-cdk@2`) + a bootstrapped account | The AgentCore CLI deploys through CDK |
@@ -430,7 +430,7 @@ them and the interceptor behaves exactly as described above.
 | `INTERCEPTOR_LOG_RETENTION_DAYS` | unset (never expire) | Set it. Lambda creates the log group with no expiry, so interceptor logs otherwise accumulate for the life of the account. |
 | `INTERCEPTOR_TIMEOUT_SECONDS` | `10` | The gateway waits on this Lambda on **every** response, so it bounds your tail latency. Keep it small — measured execution is 2–17 ms. |
 | `INTERCEPTOR_MEMORY_MB` | `128` | Measured usage is ~37 MB, so 128 is already generous. |
-| `INTERCEPTOR_RUNTIME` | `python3.12` | Pin to whatever your org standardises on. |
+| `INTERCEPTOR_RUNTIME` | `python3.13` | Pin to whatever your org standardises on. |
 | `INTERCEPTOR_LAMBDA_NAME` | `<idp>-consent-jit-interceptor` | Match your own naming convention. |
 | `INTERCEPTOR_ROLE_NAME` | `<Idp>ConsentInterceptorRole` | Same. |
 

@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 # Check if cedarpy is available
 try:
-    import cedarpy
+    import cedarpy  # noqa: F401
     CEDAR_AVAILABLE = True
 except ImportError:
     CEDAR_AVAILABLE = False

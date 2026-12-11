@@ -109,7 +109,7 @@ coordinator_role = Role(
 # Lambda Function
 coordinator = Function(
     function_name="agentcore-coordinator-dev",
-    runtime=Runtime.PYTHON_3_12,
+    runtime=Runtime.PYTHON_3_13,
     handler="coordinator.handler",
     code=Code.from_asset("../../agents/coordinator"),
     memory_size=1024,
@@ -171,7 +171,7 @@ waf_acl = CfnWebACL(
    ```bash
    npm install -g aws-cdk
    ```
-3. **Python 3.12+**: Python runtime
+3. **Python 3.13+**: Python runtime
 4. **AWS CLI**: Configured with credentials
    ```bash
    aws configure

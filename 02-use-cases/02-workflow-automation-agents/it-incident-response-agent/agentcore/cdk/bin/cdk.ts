@@ -131,7 +131,7 @@ async function main() {
       [
         { id: 'AwsSolutions-IAM4', reason: 'AWS managed policies acceptable for sample' },
         { id: 'AwsSolutions-IAM5', reason: 'Wildcard resources used for sample simplicity; restrict in production' },
-        { id: 'AwsSolutions-L1', reason: 'Python 3.11 Lambda runtime acceptable for sample' },
+        { id: 'AwsSolutions-L1', reason: 'Python 3.13 Lambda runtime acceptable for sample' },
         { id: 'AwsSolutions-S1', reason: 'S3 access logging not required for sample' },
         { id: 'AwsSolutions-DDB3', reason: 'PITR enabled; backup not required for sample data' },
         { id: 'AwsSolutions-SNS2', reason: 'SNS encryption-in-transit only for sample' },

@@ -97,7 +97,7 @@ infra/
 
 - An AWS account with access to Amazon Bedrock AgentCore and to the model in `infra/config.py`
   (`MODEL_ID`, Claude Opus 5.5 through its `us.` cross-region inference profile by default).
-- Python 3.10+ and Docker with `buildx` (the image is built for `linux/arm64`).
+- Python 3.13+ and Docker with `buildx` (the image is built for `linux/arm64`).
 - boto3 1.44.6 or later, the first release that knows `s3BucketMount` (installed by `requirements.txt`).
 - AWS credentials in the environment for the account and region in `infra/config.py`.
 

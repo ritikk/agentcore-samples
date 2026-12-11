@@ -1,7 +1,6 @@
 # Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 # SPDX-License-Identifier: Apache-2.0
 import hashlib
-import os
 from pathlib import Path
 
 import aws_cdk as cdk

@@ -627,7 +627,7 @@ def create_gateway_lambda(lambda_function_code_path) -> dict[str, int]:
             lambda_response = lambda_client.create_function(
                 FunctionName=lambda_function_name,
                 Role=role_arn,
-                Runtime="python3.12",
+                Runtime="python3.13",
                 Handler="lambda_function_code.lambda_handler",
                 Code={"ZipFile": lambda_function_code},
                 Description="Lambda function example for Bedrock AgentCore Gateway",
@@ -847,7 +847,7 @@ def batch_write_dynamodb(table_name, items, region="us-east-1"):
     """
     Batch write items to DynamoDB table.
     """
-    from datetime import datetime
+    from datetime import datetime, timezone
 
     dynamodb = boto3.resource("dynamodb", region_name=region)
     table = dynamodb.Table(table_name)
@@ -857,9 +857,9 @@ def batch_write_dynamodb(table_name, items, region="us-east-1"):
         for item in items:
             # Add timestamps if not present
             if "CreatedAt" not in item:
-                item["CreatedAt"] = datetime.utcnow().isoformat()
+                item["CreatedAt"] = datetime.now(timezone.utc).replace(tzinfo=None).isoformat()
             if "UpdatedAt" not in item:
-                item["UpdatedAt"] = datetime.utcnow().isoformat()
+                item["UpdatedAt"] = datetime.now(timezone.utc).replace(tzinfo=None).isoformat()
             batch.put_item(Item=item)
 
     print(f"✓ Wrote {len(items)} items to {table_name}")
@@ -962,7 +962,7 @@ def deploy_lambda_function(
     # Build function config
     function_config = {
         "FunctionName": function_name,
-        "Runtime": "python3.9",
+        "Runtime": "python3.13",
         "Role": role_arn,
         "Handler": "lambda_function.lambda_handler",
         "Code": {"ZipFile": deployment_package},

@@ -79,7 +79,7 @@ GATEWAY_TERMINAL = ("READY", "FAILED", "UPDATE_FAILED", "UPDATE_UNSUCCESSFUL")
 #                             changes the first hop the user sees.
 # INTERCEPTOR_LAMBDA_NAME     override the derived function name
 # INTERCEPTOR_ROLE_NAME       override the derived execution role name
-# INTERCEPTOR_RUNTIME         Lambda runtime (default python3.12)
+# INTERCEPTOR_RUNTIME         Lambda runtime (default python3.13)
 # INTERCEPTOR_TIMEOUT_SECONDS Lambda timeout (default 10). The gateway waits on
 #                             this on every response, so keep it small.
 # INTERCEPTOR_MEMORY_MB       Lambda memory (default 128; observed 37 MB used)
@@ -163,7 +163,7 @@ def _wait_lambda_updated(lambda_client, fn_name: str) -> None:
 def deploy_lambda(lambda_client, fn_name: str, role_arn: str, env_vars: dict) -> str:
     code = zip_handler()
     environment = {"Variables": env_vars}
-    runtime = os.environ.get("INTERCEPTOR_RUNTIME") or "python3.12"
+    runtime = os.environ.get("INTERCEPTOR_RUNTIME") or "python3.13"
     timeout = _env_int("INTERCEPTOR_TIMEOUT_SECONDS", 10)
     memory = _env_int("INTERCEPTOR_MEMORY_MB", 128)
     print(f"  runtime={runtime} timeout={timeout}s memory={memory}MB")

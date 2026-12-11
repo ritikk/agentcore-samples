@@ -5,7 +5,7 @@ Interview Agent with Bedrock AgentCore + LiveKit + Nova Sonic
 import asyncio
 import json
 import os
-from datetime import datetime
+from datetime import datetime, timezone
 
 from bedrock_agentcore import BedrockAgentCoreApp
 from bedrock_agentcore.memory.constants import ConversationalMessage, MessageRole
@@ -328,7 +328,7 @@ async def invoke(payload, context):
 
         # Initialize memory session and store metadata
         memory_session = None
-        start_time = datetime.utcnow()
+        start_time = datetime.now(timezone.utc).replace(tzinfo=None)
         candidate_name = payload.get("candidate_name", "Unknown")
         last_message_count = 0
 
@@ -380,7 +380,7 @@ async def invoke(payload, context):
                                                 "content": content.replace("['", "")
                                                 .replace("']", "")
                                                 .replace("\\n", ""),
-                                                "timestamp": datetime.utcnow().isoformat(),
+                                                "timestamp": datetime.now(timezone.utc).replace(tzinfo=None).isoformat(),
                                             }
                                         )
                                         await room.local_participant.publish_data(
@@ -440,7 +440,7 @@ async def invoke(payload, context):
                 pass
 
         # Store end metadata in memory
-        end_time = datetime.utcnow()
+        end_time = datetime.now(timezone.utc).replace(tzinfo=None)
         duration_seconds = (end_time - start_time).total_seconds()
 
         if memory_session:
