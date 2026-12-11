@@ -3,7 +3,7 @@ name = "agentcore-private-idp-keycloak"
 version = "0.1.0"
 description = "Private IdP connectivity from AgentCore Identity to a self-hosted Keycloak that uses a private CA"
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.13"
 dependencies = [
     "aws-cdk-lib==2.277.0",
     "boto3>=1.42.0",

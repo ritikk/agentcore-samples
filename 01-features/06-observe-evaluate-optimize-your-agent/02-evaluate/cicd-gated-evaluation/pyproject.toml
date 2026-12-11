@@ -1,7 +1,7 @@
 [project]
 name = "agentcore-a2a-combined"
 version = "0.1.0"
-requires-python = ">=3.12"
+requires-python = ">=3.13"
 dependencies = [
     "aws-cdk-lib>=2.172.0",
     "constructs>=10.0.0",

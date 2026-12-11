@@ -2,7 +2,7 @@
 name = "authorization-code-flow"
 version = "0.1.0"
 description = "Auth code flow with MCP targets on Amazon Bedrock AgentCore Gateway"
-requires-python = ">=3.12"
+requires-python = ">=3.13"
 
 dependencies = [
     "boto3>=1.43.88",
