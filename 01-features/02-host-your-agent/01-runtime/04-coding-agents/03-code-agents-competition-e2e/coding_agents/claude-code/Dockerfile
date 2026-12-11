@@ -1,8 +1,17 @@
 FROM node:22-slim
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    git curl ca-certificates awscli python3 python3-pip \
+    git curl ca-certificates awscli \
     && rm -rf /var/lib/apt/lists/*
+
+# Python 3.13 (uv-managed standalone build) in a venv that is first on PATH, so
+# `python3`/`pip` resolve to 3.13 rather than the distro interpreter.
+COPY --from=ghcr.io/astral-sh/uv:0.13.14 /uv /usr/local/bin/uv
+ENV UV_PYTHON_INSTALL_DIR=/opt/python
+RUN uv python install 3.13 \
+    && uv venv --seed --python 3.13 /opt/venv \
+    && chmod -R a+rX /opt/python /opt/venv
+ENV PATH="/opt/venv/bin:${PATH}"
 
 RUN npm install -g @anthropic-ai/claude-code
 

@@ -14,15 +14,24 @@ ENV PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
     SANDBOX_LANG=swift
 
-# The Swift image is Ubuntu-based; add Python 3 to run the same app.py executor.
+# The Swift image is Ubuntu-based (jammy ships Python 3.10); Python 3.13 for the
+# app.py executor comes from uv below.
 # git + ca-certificates let SwiftPM resolve package dependencies.
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        python3 python3-pip python3-venv git ca-certificates \
+        git ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 
+# Python 3.13 (uv-managed standalone build) in a venv that is first on PATH, so
+# `python3`/`pip` resolve to 3.13 rather than the distro interpreter.
+COPY --from=ghcr.io/astral-sh/uv:0.13.14 /uv /usr/local/bin/uv
+ENV UV_PYTHON_INSTALL_DIR=/opt/python
+RUN uv python install 3.13 \
+    && uv venv --seed --python 3.13 /opt/venv \
+    && chmod -R a+rX /opt/python /opt/venv
+ENV PATH="/opt/venv/bin:${PATH}"
+
 COPY requirements.txt .
-# swift:6.1-jammy ships Python 3.10 with an older pip (no PEP-668 / --break-system-packages).
-RUN pip3 install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
 
 COPY app.py policy_engine.py entrypoint.sh .
 COPY policies/ /app/policies/
