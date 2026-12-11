@@ -44,7 +44,7 @@ Before you begin, ensure you have:
 - **AWS Account** with [Bedrock model access](https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html) enabled for Anthropic Claude models on Amazon Bedrock
 - **AWS CLI** v2 configured (`aws sts get-caller-identity` should return your account)
 - **Node.js** 22+ and **[pnpm](https://pnpm.io/installation)** 9+
-- **Python** 3.10+
+- **Python** 3.13+
 - **Docker** running (for building the agent container image)
 - **AWS CDK** installed (`npm install -g aws-cdk`)
 

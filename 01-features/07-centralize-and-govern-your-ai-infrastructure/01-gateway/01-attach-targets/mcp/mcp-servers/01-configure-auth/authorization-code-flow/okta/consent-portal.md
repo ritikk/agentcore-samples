@@ -154,7 +154,7 @@ can safely use a dedicated portal client.
 - An Okta API token (SSWS) with permission to manage apps (`Security → API → Tokens`)
 - AWS credentials with permission to create IAM roles, OAuth2 credential providers and
   consent portals
-- `uv`, Python ≥ 3.12, and boto3/botocore **≥ 1.43.88** — floored in
+- `uv`, Python ≥ 3.13, and boto3/botocore **≥ 1.43.88** — floored in
   [`../pyproject.toml`](../pyproject.toml). On an older SDK these calls fail with
   `'BedrockAgentCoreControlPlaneFrontingLayer' object has no attribute 'create_consent_portal'`,
   which reads like a missing feature rather than a stale SDK.

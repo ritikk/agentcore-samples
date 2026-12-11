@@ -40,7 +40,7 @@ Previously loaded tools are cleared before each search, so the agent always has 
 
 | Requirement | Details |
 |---|---|
-| Python | 3.12+ |
+| Python | 3.13+ |
 | AWS CLI | 2.x, configured with valid credentials |
 | AWS Account | With Bedrock model access enabled |
 

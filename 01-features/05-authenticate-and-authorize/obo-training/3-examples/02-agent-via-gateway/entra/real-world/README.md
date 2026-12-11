@@ -26,7 +26,7 @@ A production-shaped deployment of Use Case 2: **two OBO exchanges in one chain**
 
 | Tool | Minimum version | Install |
 |---|---|---|
-| **Python** | 3.10+ | Your package manager |
+| **Python** | 3.13+ | Your package manager |
 | **Node.js** | 20+ | `brew install node` / nvm / mise |
 | **AWS CLI v2** | 2.x | [docs](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) |
 | **AWS CDK CLI** | 2.1129.0 (see note) | `npm install -g aws-cdk@2.1129.0` |
@@ -42,7 +42,7 @@ A production-shaped deployment of Use Case 2: **two OBO exchanges in one chain**
 Run this before starting; every line should pass:
 
 ```bash
-python3 --version                       # 3.10+
+python3 --version                       # 3.13+
 node --version                          # v20+
 aws --version                           # 2.x
 cdk --version                           # 2.1129.0+

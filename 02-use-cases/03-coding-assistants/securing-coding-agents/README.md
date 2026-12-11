@@ -44,7 +44,7 @@ sequenceDiagram
 
 | Requirement | Version | Notes |
 |-------------|---------|-------|
-| Python | 3.11+ | For provisioning scripts |
+| Python | 3.13+ | For provisioning scripts |
 | Node.js | 20+ | For AgentCore CLI |
 | AWS CLI | 2.x | Configured with valid credentials |
 | AgentCore CLI | Latest | `npm install -g @aws/agentcore` |

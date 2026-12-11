@@ -142,7 +142,7 @@ the **Coinbase CDP** provider.
 
 - **AWS account** with Amazon Bedrock AgentCore payments available in your chosen region
 - **Amazon Bedrock access** enabled for **Anthropic Claude Sonnet 4.5** in your chosen region (cross-region inference profile `us.anthropic.claude-sonnet-4-5-20250929-v1:0`)
-- **Python 3.13+** (the macOS system `python3` may be 3.9 — create the venv with an explicit 3.10+ binary)
+- **Python 3.13+** (the macOS system `python3` may be 3.9 — create the venv with an explicit 3.13+ binary)
 - **AWS Command Line Interface (AWS CLI) v2** configured with credentials (`aws configure`)
 - **AWS Cloud Development Kit (CDK) v2** installed globally (`npm install -g aws-cdk@2.1131.0`); used by §8 to deploy the agent runtime
 - **Node.js 18+** — required by CDK
@@ -249,7 +249,7 @@ This use case ships as a single self-contained Python script,
 and environment setup.
 
 **Step 1.** Create a Python virtual environment and install dependencies. The
-script requires Python **3.10+**, so create the venv with an explicit 3.10+
+script requires Python **3.13+**, so create the venv with an explicit 3.13+
 binary (the macOS system `python3` is 3.9):
 
 ```bash

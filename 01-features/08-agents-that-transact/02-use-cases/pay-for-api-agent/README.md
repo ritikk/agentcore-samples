@@ -213,8 +213,8 @@ the CDK apps for the seller (`seller/cdk/`) and agent runtime
 `test/integration/` for IAM, environment, and seller deploy.
 
 **Step 1.** Create a Python virtual environment and install dependencies.
-The script requires Python **3.10+**, so create the venv with an explicit
-3.10+ binary (the macOS system `python3` is 3.9):
+The script requires Python **3.13+**, so create the venv with an explicit
+3.13+ binary (the macOS system `python3` is 3.9):
 
 ```bash
 python3.13 -m venv .venv     # Python 3.13+ required
