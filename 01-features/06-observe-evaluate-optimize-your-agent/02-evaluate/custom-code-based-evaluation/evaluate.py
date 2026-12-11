@@ -1251,12 +1251,12 @@ if args.with_decider:
             )["Parameter"]["Value"]
             print(f"  Launching EC2 (AMI={_ami_id}, type=m5.xlarge) ...")
 
-            # User data: install Python 3.11 + strands-decider, start server
+            # User data: install Python 3.13 + strands-decider, start server
             _user_data_script = b"""#!/bin/bash
 set -e
-dnf install -y python3.11 python3.11-pip
-python3.11 -m pip install strands-decider
-nohup python3.11 -m strands_decider.cli serve \\
+dnf install -y python3.13 python3.13-pip
+python3.13 -m pip install strands-decider
+nohup python3.13 -m strands_decider.cli serve \\
     StrandsAgents/strands-decider-2B-hobson-v21 \\
     --host 0.0.0.0 --port 8000 \\
     > /var/log/decider.log 2>&1 &

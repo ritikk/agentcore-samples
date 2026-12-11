@@ -1,6 +1,6 @@
-# Base image pinned by digest. Tag 3.12-slim is mutable; the digest below
-# is python:3.13-slim as verified for linux/arm64. Update deliberately.
-FROM --platform=linux/arm64 public.ecr.aws/docker/library/python@sha256:2c941e860699f878900b0edc2403613c234d4b32eda3cc9fa7036991a2a63c4a
+# Base image pinned by digest. Tag 3.13-slim is mutable; the digest below
+# is python:3.13.18-slim (trixie) as verified for linux/arm64. Update deliberately.
+FROM --platform=linux/arm64 public.ecr.aws/docker/library/python@sha256:23b1477718ab33f0a4ce93553ba085a09ac7ea65171c7f4af028a9aca223ab5d
 
 # checkov:skip=CKV_DOCKER_2: Liveness/readiness probing is performed by the Bedrock
 # AgentCore runtime, not the image. The slim base has no curl/wget, so an in-image
