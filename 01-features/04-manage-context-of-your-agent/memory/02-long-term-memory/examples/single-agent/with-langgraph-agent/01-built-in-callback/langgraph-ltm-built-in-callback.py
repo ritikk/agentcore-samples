@@ -83,7 +83,7 @@
 #
 # ## Prerequisites
 #
-# - Python 3.10+
+# - Python 3.13+
 # - AWS account with appropriate permissions
 # - AWS credentials with AgentCore Memory permissions AND Amazon Bedrock model access
 # - Access to the Claude Haiku 4.5 model in Amazon Bedrock (request it in the Bedrock

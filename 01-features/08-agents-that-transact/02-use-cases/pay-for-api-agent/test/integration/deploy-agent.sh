@@ -9,7 +9,7 @@
 # Prerequisites:
 #   - AWS CLI v2 configured (aws configure)
 #   - AWS CDK v2 installed (npm install -g aws-cdk)
-#   - Python 3.10+ with pip (for the CDK Python dependencies)
+#   - Python 3.13+ with pip (for the CDK Python dependencies)
 #
 # Usage (from anywhere):
 #   bash test/integration/deploy-agent.sh

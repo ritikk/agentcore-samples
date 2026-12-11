@@ -51,7 +51,7 @@
 # ## 0. Prerequisites
 #
 # To execute this tutorial you will need:
-# * Python 3.10+
+# * Python 3.13+
 # * AWS credentials configured with access to AgentCore Memory and Amazon Bedrock
 # * Amazon Bedrock model access (Claude Sonnet)
 #

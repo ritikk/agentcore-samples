@@ -314,7 +314,7 @@ class AgentCoreDeployer:
         self._print("\n📋 Checking prerequisites...", Colors.YELLOW)
 
         required_tools = {
-            "python3": "Python 3.10+",
+            "python3": "Python 3.13+",
             "aws": "AWS CLI",
             "agentcore": "bedrock-agentcore-starter-toolkit",
         }

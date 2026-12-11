@@ -115,7 +115,7 @@
 # ## Prerequisites
 #
 # To execute this tutorial you will need:
-# - Python 3.10+
+# - Python 3.13+
 # - AWS credentials with AgentCore Memory permissions, Amazon Bedrock model access, AND
 #   IAM permissions to create a role (iam:CreateRole, iam:PutRolePolicy, iam:GetRole) —
 #   or pass an existing role ARN via the MEMORY_EXECUTION_ROLE_ARN environment variable.

@@ -14,7 +14,7 @@
 # Prerequisites:
 #   - AWS CLI v2 configured (aws configure)
 #   - AWS CDK v2 installed (npm install -g aws-cdk@2.1131.0)
-#   - Python 3.10+ with pip (for the CDK Python dependencies)
+#   - Python 3.13+ with pip (for the CDK Python dependencies)
 #   - §4 of the notebook has created a PaymentManager + Connector (so
 #     MANAGER_ARN / PAYMENT_CONNECTOR_ID are set in .env)
 #

@@ -143,7 +143,7 @@ def load_runtime_state(runtime_name: str, fallback_region: str) -> dict:
 
 def invoke_session(client, state: dict, scenario: ManagedScenario) -> dict:
     """Invoke all turns in one independent Runtime session."""
-    started = datetime.now(timezone.utc)  # noqa: UP017 - sample supports Python 3.10
+    started = datetime.now(timezone.utc)  # noqa: UP017 - kept for consistency with the other samples
     record = {
         "runtime_name": state["runtime_name"],
         "runtime_id": state["runtime_id"],
@@ -169,7 +169,7 @@ def invoke_session(client, state: dict, scenario: ManagedScenario) -> dict:
         record["delivery_status"] = "failed"
         record["error_type"] = type(error).__name__
         record["error_summary"] = str(error)[:500]
-    elapsed = datetime.now(timezone.utc) - started  # noqa: UP017 - Python 3.10
+    elapsed = datetime.now(timezone.utc) - started  # noqa: UP017 - kept for consistency with the other samples
     record["duration_ms"] = round(elapsed.total_seconds() * 1000)
     return record
 

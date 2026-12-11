@@ -45,7 +45,7 @@
 # ## 0. Prerequisites
 #
 # To execute this tutorial you will need:
-# * Python 3.10 or newer
+# * Python 3.13 or newer
 # * AWS credentials configured with appropriate permissions for Bedrock, ECR, IAM, and Cognito
 # * Amazon Bedrock model access (Claude 3.5 Haiku)
 # * Amazon Bedrock AgentCore SDK and dependencies

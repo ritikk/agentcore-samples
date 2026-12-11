@@ -79,7 +79,7 @@
 #
 # PREREQUISITES:
 #   - AWS CLI installed and configured
-#   - Python 3.12 runtime available in AWS Lambda
+#   - Python 3.13 runtime available in AWS Lambda
 #   - requirements.txt with Lambda dependencies
 #   - lambda_function.py with handler implementation
 #

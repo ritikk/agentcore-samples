@@ -63,7 +63,7 @@
 #
 # ## Prerequisites
 #
-# - Python 3.10+
+# - Python 3.13+
 # - AWS account with appropriate permissions
 # - AWS IAM role with AgentCore Memory permissions:
 #   - `bedrock-agentcore:CreateMemory`

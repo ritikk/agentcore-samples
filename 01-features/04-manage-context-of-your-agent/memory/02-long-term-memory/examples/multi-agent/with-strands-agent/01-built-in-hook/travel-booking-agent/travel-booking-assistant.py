@@ -41,7 +41,7 @@
 # ## Prerequisites
 #
 # To execute this tutorial you will need:
-# - Python 3.10+
+# - Python 3.13+
 # - AWS credentials with Amazon Bedrock AgentCore Memory permissions
 # - Amazon Bedrock AgentCore SDK
 #

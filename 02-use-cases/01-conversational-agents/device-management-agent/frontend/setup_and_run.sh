@@ -16,7 +16,7 @@
 #
 #   2. Local Python Deployment:
 #      - Uses virtual environment (venv)
-#      - Python 3.12 recommended (falls back to Python 3.x)
+#      - Python 3.13 recommended (falls back to Python 3.x)
 #      - Manual dependency installation via pip
 #      - Development mode with auto-reload
 #
@@ -27,7 +27,7 @@
 #   - .env file configured (created from .env.example if missing)
 #
 #   Local Python Deployment:
-#   - Python 3.8+ installed (3.12 recommended)
+#   - Python 3.13+ installed
 #   - pip package manager
 #   - .env file configured
 #
@@ -92,7 +92,7 @@
 #   - Local deployment is better for development
 #   - Script exits after creating .env file (requires manual configuration)
 #   - Python version detection with fallback support
-#   - Supports both Python 3.12 and earlier versions
+#   - Prefers Python 3.13, falls back to the default python3
 #
 ################################################################################
 

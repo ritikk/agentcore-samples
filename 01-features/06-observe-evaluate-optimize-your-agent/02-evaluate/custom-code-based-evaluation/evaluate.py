@@ -237,7 +237,7 @@ def _make_zip(source_dir: str) -> bytes:
             check=True,
         )
 
-        print("    Bundling pydantic (Linux x86_64 Python 3.12) ...")
+        print("    Bundling pydantic (Linux x86_64 Python 3.13) ...")
         subprocess.run(
             [
                 sys.executable,
@@ -252,7 +252,7 @@ def _make_zip(source_dir: str) -> bytes:
                 "--implementation",
                 "cp",
                 "--python-version",
-                "312",
+                "313",
                 "--only-binary=:all:",
                 "--quiet",
             ],

@@ -54,7 +54,7 @@ fi
 
 # Check for Python
 if ! command_exists python; then
-  echo "Error: Python is not installed. Please install Python 3.8 or higher."
+  echo "Error: Python is not installed. Please install Python 3.13 or higher."
   exit 1
 fi
 

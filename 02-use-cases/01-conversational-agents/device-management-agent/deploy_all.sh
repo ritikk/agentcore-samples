@@ -27,7 +27,7 @@
 #
 # PREREQUISITES:
 #   - AWS CLI installed and configured
-#   - Python 3.8+ installed
+#   - Python 3.13+ installed
 #   - pip package manager
 #   - Valid AWS credentials with appropriate permissions
 #   - .env files configured in gateway/ and agent-runtime/ directories
@@ -97,7 +97,7 @@ fi
 
 # Check for Python
 if ! command_exists python; then
-  echo "Error: Python is not installed. Please install Python 3.8 or higher."
+  echo "Error: Python is not installed. Please install Python 3.13 or higher."
   exit 1
 fi
 
