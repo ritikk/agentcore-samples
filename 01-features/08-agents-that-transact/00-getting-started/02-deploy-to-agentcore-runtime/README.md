@@ -112,7 +112,7 @@ Edit `app/PaymentAgent/pyproject.toml` so its `[project]` dependencies include:
 [project]
 name = "payment-agent"
 version = "0.1.0"
-requires-python = ">=3.10"
+requires-python = ">=3.13"
 dependencies = [
     "bedrock-agentcore[strands-agents]>=1.9.0",
     "strands-agents>=1.0.0",
