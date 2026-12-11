@@ -9,7 +9,7 @@ nothing beyond ``python3`` on PATH -- no ``setuptools``, ``wheel``, ``build``, o
 network access at build time.
 
 The package is pure Python, so the resulting ``py3-none-any`` wheel built on any
-Python 3.9+ interpreter is compatible with the Glue 3.9 runtime.
+Python 3 interpreter is compatible with the Glue 6.0 (Python 3.13) runtime.
 """
 
 from __future__ import annotations
@@ -61,7 +61,7 @@ def build_wheel(source_dir: Path, out_dir: Path) -> Path:
         f"Name: {DIST_NAME}\n"
         f"Version: {version}\n"
         "Summary: Shared runtime for the AWS Agent Registry migration Glue jobs\n"
-        "Requires-Python: >=3.9\n"
+        "Requires-Python: >=3.13\n"
     )
     wheel_metadata = (
         "Wheel-Version: 1.0\n"

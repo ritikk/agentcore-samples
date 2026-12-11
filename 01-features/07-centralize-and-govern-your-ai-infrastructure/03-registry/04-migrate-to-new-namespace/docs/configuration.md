@@ -62,7 +62,7 @@ The configuration file is resolved in the following order:
 | `engine.glueRoleArn` | — | The AWS Glue execution role to use when `createIamRoles` is `false` |
 | `engine.accessRoleName` | `AgentRegistryMigrationAccess` | Name of the generated cross-account access role |
 | `engine.externalId` | — | External ID required when assuming a cross-account role |
-| `engine.glueWorkerType` | `G.1X` | AWS Glue worker size for both jobs: `G.1X`, `G.2X`, `G.4X` or `G.8X`. `G.1X` is the smallest a Glue 5.0 batch job accepts |
+| `engine.glueWorkerType` | `G.1X` | AWS Glue worker size for both jobs: `G.1X`, `G.2X`, `G.4X` or `G.8X`. `G.1X` is the smallest a Glue 6.0 batch job accepts |
 | `engine.glueNumberOfWorkers` | `2` | Workers per job. `2` is the AWS Glue minimum, and the jobs are single-threaded, so raising it only adds cost |
 | `engine.glueTimeoutMinutes` | `180` | AWS Glue job timeout in minutes |
 | `engine.stagingRetentionDays` | `90` | Amazon S3 lifecycle expiration for staged records |

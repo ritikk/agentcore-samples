@@ -58,7 +58,7 @@ npm run synth              # Build and CDK synth
 ```
 
 The CI pipeline defined in `.gitlab-ci.yml` runs the same checks on every push: the Python test
-suite on Python 3.11 (the AWS Glue 5.0 interpreter), followed by a build and CDK synth of both example
+suite on Python 3.13 (the AWS Glue 6.0 interpreter), followed by a build and CDK synth of both example
 configurations. The synth asserts that the customer-managed-role configuration produces no IAM
 resources. No AWS credentials are required in the pipeline.
 

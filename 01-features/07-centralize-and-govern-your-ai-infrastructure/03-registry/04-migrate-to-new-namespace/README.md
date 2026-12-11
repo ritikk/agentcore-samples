@@ -13,7 +13,7 @@ AWS Agent Registry is releasing a new version that introduces significant change
 This tool handles extraction of existing data, transformation from the old schema to the new schema, and loading into registries in the new namespace. It also has steps to create new registries in the agent-registry namespace within the same or different account and region. It migrates all existing records from your old registries to the new ones, accounting for namespace and API schema changes.
 
 ## Pre-requisites
-- **Node.js 20+** and **Python 3.10+ with boto3 1.43.66 or newer** (`python3 -m pip install 'boto3>=1.43.66'`). Earlier releases carry no service model for the target control plane.
+- **Node.js 20+** and **Python 3.13+ with boto3 1.43.66 or newer** (`python3 -m pip install 'boto3>=1.43.66'`). Earlier releases carry no service model for the target control plane.
 - **AWS credentials** with required permissions. [Permissions](docs/iam.md) has the minimum policy, copy-pasteable.
 - **Registry IDs for the preview version of AWS Agent Registry**
 - **[Optional] Registry IDs for the new version of AWS Agent Registry** — leave these out and `init` creates each target registry for you, from settings derived from the preview registry it replaces, and prints the generated ID.

@@ -28,7 +28,7 @@ export interface EngineConfig {
   readonly parameterPrefix: string;
   readonly stagingRetentionDays: number;
   readonly reportRetentionDays: number;
-  /** AWS Glue worker size for both jobs. `G.1X` is the smallest a Glue 5.0 batch job accepts. */
+  /** AWS Glue worker size for both jobs. `G.1X` is the smallest a Glue 6.0 batch job accepts. */
   readonly glueWorkerType: string;
   /** Workers per job. Two is the API minimum; the jobs are single-threaded and use one. */
   readonly glueNumberOfWorkers: number;
@@ -252,7 +252,7 @@ const DEFAULT_TARGET_WRITE_ACTIONS = [
   'agent-registry:UpdateRegistryRecordStatus',
 ];
 
-// Worker types a Glue 5.0 *batch* job accepts. G.025X is missing on purpose: it is streaming-only,
+// Worker types a Glue 6.0 *batch* job accepts. G.025X is missing on purpose: it is streaming-only,
 // and G.1X (4 vCPU / 16 GB) is therefore the smallest worker these jobs can run on. The old
 // 0.0625 DPU Python shell worker was smaller still, which is why a companion check used to cap
 // runtime.load.loadConcurrency at 4 on it -- 1 vCPU / 1 GB could not hold 32 record payloads and
@@ -260,12 +260,12 @@ const DEFAULT_TARGET_WRITE_ACTIONS = [
 const GLUE_WORKER_TYPES = ['G.1X', 'G.2X', 'G.4X', 'G.8X'];
 
 /** Only used in messages; the version itself is fixed in migration-engine-stack.ts. */
-const GLUE_VERSION_LABEL = '5.0';
+const GLUE_VERSION_LABEL = '6.0';
 
 /** Removed engine keys, and what to do instead. Present in a config file, each is an error. */
 const REMOVED_ENGINE_KEYS: Record<string, string> = {
   glueMaxCapacity:
-    'the jobs are Glue 5.0 Spark jobs now, which size by worker rather than by DPU: use ' +
+    'the jobs are Glue 6.0 Spark jobs now, which size by worker rather than by DPU: use ' +
     'engine.glueWorkerType (default G.1X) and engine.glueNumberOfWorkers (default 2). Glue rejects ' +
     'MaxCapacity together with a worker type, so this key cannot be honoured',
 };
