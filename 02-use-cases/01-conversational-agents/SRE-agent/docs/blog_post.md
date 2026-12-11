@@ -450,7 +450,7 @@ AgentCore Runtime requires ARM64 containers. Here's the complete [Dockerfile](ht
 
 ```dockerfile
 # Use uv's ARM64 Python base image
-FROM --platform=linux/arm64 ghcr.io/astral-sh/uv:python3.12-bookworm-slim
+FROM --platform=linux/arm64 ghcr.io/astral-sh/uv:python3.13-bookworm-slim
 
 WORKDIR /app
 

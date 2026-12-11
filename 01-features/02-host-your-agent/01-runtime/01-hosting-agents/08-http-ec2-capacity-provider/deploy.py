@@ -76,7 +76,7 @@ _ARCH = {
 }[OPERATING_SYSTEM]
 
 PYTHON_RUNTIME = "PYTHON_3_13"
-PYTHON_VERSION = "3.12"
+PYTHON_VERSION = "3.13"
 MODEL_ID = os.environ.get("MODEL_ID", "global.anthropic.claude-sonnet-4-5-20250929-v1:0")
 
 # Lifecycle. maxLifetime's ceiling is 1209600s (14 days) — verified against the
@@ -485,7 +485,7 @@ def build_and_upload_zip() -> None:
 # 4. Container artifact
 # ══════════════════════════════════════════════════════════════════════════
 DOCKERFILE = """\
-FROM public.ecr.aws/docker/library/python:3.12-slim
+FROM public.ecr.aws/docker/library/python:3.13-slim
 
 WORKDIR /app
 COPY requirements.txt .

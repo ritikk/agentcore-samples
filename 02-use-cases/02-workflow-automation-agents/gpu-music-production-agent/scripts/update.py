@@ -41,7 +41,7 @@ STATE_FILE = PROJECT / "deployment_state.json"
 
 BUILD_PLATFORM = "linux/amd64"
 WHEEL_PLATFORM = "x86_64-manylinux_2_28"
-PYTHON_VERSION = "3.12"
+PYTHON_VERSION = "3.13"
 CONTAINER_AGENTS = ("composition", "delivery")
 ALL_AGENTS = ("composition", "delivery", "compliance")
 

@@ -1,4 +1,4 @@
-file_path = "/usr/local/lib/python3.12/site-packages/livekit/plugins/aws/experimental/realtime/realtime_model.py"
+file_path = "/usr/local/lib/python3.13/site-packages/livekit/plugins/aws/experimental/realtime/realtime_model.py"
 
 with open(file_path, "r") as f:
     content = f.read()

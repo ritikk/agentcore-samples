@@ -25,7 +25,7 @@ from bedrock_agentcore.runtime import BedrockAgentCoreApp
 # Downloaded at a pinned revision by the Dockerfile; HF_HUB_OFFLINE=1 keeps
 # the runtime from contacting the Hugging Face Hub.
 CHECKPOINT = "/app/model"
-SITE_PACKAGES = "/usr/local/lib/python3.11/site-packages"
+SITE_PACKAGES = "/usr/local/lib/python3.13/site-packages"
 # The hook's 120 s budget is shared by both calls; any timeout fails the build.
 # The load takes ~5 s on the build VM, so both caps leave a wide margin.
 MEMORY_WAIT_S = 50

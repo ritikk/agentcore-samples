@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # linux/arm64 only (matches AgentCore Runtime). Built and pushed by ../infra/deploy.sh.
-FROM public.ecr.aws/docker/library/python:3.11-slim
+FROM public.ecr.aws/docker/library/python:3.13-slim
 
 WORKDIR /app
 # Fixed cache path, so the build-time download below and the runtime (which

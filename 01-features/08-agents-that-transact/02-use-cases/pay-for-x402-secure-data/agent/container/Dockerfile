@@ -1,5 +1,5 @@
 # Pinned to a specific patch tag + immutable digest for reproducible builds.
-FROM public.ecr.aws/docker/library/python:3.12.11-slim@sha256:47ae396f09c1303b8653019811a8498470603d7ffefc29cb07c88f1f8cb3d19f
+FROM public.ecr.aws/docker/library/python:3.13.18-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
 
 WORKDIR /app
 

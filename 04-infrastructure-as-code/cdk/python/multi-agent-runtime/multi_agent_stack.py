@@ -425,7 +425,7 @@ if __name__ == "__main__":
 EOF""",
                                 # Create Dockerfile
                                 """cat > Dockerfile << 'EOF'
-FROM public.ecr.aws/docker/library/python:3.11-slim
+FROM public.ecr.aws/docker/library/python:3.13-slim
 WORKDIR /app
 
 COPY requirements.txt requirements.txt
@@ -625,7 +625,7 @@ if __name__ == "__main__":
 EOF""",
                                 # Create Dockerfile
                                 """cat > Dockerfile << 'EOF'
-FROM public.ecr.aws/docker/library/python:3.11-slim
+FROM public.ecr.aws/docker/library/python:3.13-slim
 WORKDIR /app
 
 COPY requirements.txt requirements.txt

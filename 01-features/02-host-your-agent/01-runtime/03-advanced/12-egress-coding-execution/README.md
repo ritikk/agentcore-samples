@@ -81,7 +81,7 @@ security model are detailed in the sections below.
 ├── shared/
 │   └── ipc.py                 # Length-prefixed JSON IPC framing (send/recv), shared by all three
 ├── supervisor/                # TRUSTED orchestrator image (the one the runtime starts)
-│   ├── Dockerfile             # python:3.12-slim + containerd client (ctr)
+│   ├── Dockerfile             # python:3.13-slim + containerd client (ctr)
 │   ├── requirements.txt       # image deps: bedrock-agentcore, boto3
 │   └── src/
 │       ├── main.py            # BedrockAgentCoreApp entrypoint + command router
@@ -90,7 +90,7 @@ security model are detailed in the sections below.
 │       ├── profiles.py        # build the ctr run args (broker = --net-host, agent = isolated)
 │       └── task_dispatch.py   # supervisor→agent IPC over supervisor.sock (TaskDispatcher)
 ├── broker/                    # TRUSTED egress proxy image
-│   ├── Dockerfile             # python:3.12-slim + iputils-ping (stdlib-only otherwise)
+│   ├── Dockerfile             # python:3.13-slim + iputils-ping (stdlib-only otherwise)
 │   └── src/
 │       ├── main.py            # start the asyncio Unix-socket IPC server
 │       ├── ipc_server.py      # accept agent connections, route methods to handlers
@@ -99,7 +99,7 @@ security model are detailed in the sections below.
 │           ├── ping.py        # ping proxy, enforces ALLOWED_PING_DOMAINS
 │           └── http.py        # HTTP proxy (Phase 2 stub → NOT_IMPLEMENTED)
 ├── agent/                     # UNTRUSTED sandbox image (no network, no creds, non-root)
-│   ├── Dockerfile             # python:3.12-slim, runs as USER sandbox (UID 1000)
+│   ├── Dockerfile             # python:3.13-slim, runs as USER sandbox (UID 1000)
 │   └── src/
 │       ├── agent_main.py      # task loop: wait on supervisor.sock, proxy pings via broker.sock
 │       └── ipc_client.py      # Unix-socket client (connect / request / wait_for_message)

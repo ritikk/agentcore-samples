@@ -74,7 +74,7 @@ _ARCH = {
 }[OPERATING_SYSTEM]
 
 PYTHON_RUNTIME = "PYTHON_3_13"
-PYTHON_VERSION = "3.12"
+PYTHON_VERSION = "3.13"
 
 # Lifecycle. maxLifetime's ceiling is 1209600s (14 days), and the service
 # requires maxLifetime >= idleInstanceTimeout.

@@ -42,7 +42,7 @@ By default, harness runs on Amazon Linux 2023 with Python. Custom containers let
 ```
 
 > **Only what the image ships is available.** Minimal base images omit tools you
-> may take for granted: `python:3.12-slim` has neither `curl` nor `wget`, and
+> may take for granted: `python:3.13-slim` has neither `curl` nor `wget`, and
 > `golang:1.24` has no `file`. Prefer language built-ins (Node's `http`, Python's
 > `urllib`) over shelling out, or install the tool first.
 
@@ -58,7 +58,7 @@ By default, harness runs on Amazon Linux 2023 with Python. Custom containers let
 **Expected Behavior**: Agent runs `npm install chalk`, writes `colors.js`, executes it showing colored output.
 
 **Prompt (python)**: "Write a Python HTTP server on port 3000 that returns JSON with the current time. Test it, then kill the server."
-**Expected Behavior**: Agent creates `/tmp/server.py` using `http.server`, starts it in background, makes a request with `urllib` (the `python:3.12-slim` image has no `curl` or `wget`), shows JSON output, kills server.
+**Expected Behavior**: Agent creates `/tmp/server.py` using `http.server`, starts it in background, makes a request with `urllib` (the `python:3.13-slim` image has no `curl` or `wget`), shows JSON output, kills server.
 
 **Prompt (go/cross-compile)**: "Cross-compile for linux/amd64 and show the file info."
 **Expected Behavior**: Agent sets `GOOS=linux GOARCH=amd64`, runs `go build -o goserver_linux_amd64`, shows the size with `ls -lh` and the architecture with `readelf -h` (the `golang:1.24` image has no `file` binary).
