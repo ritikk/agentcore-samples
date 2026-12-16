@@ -24,7 +24,7 @@
     "@tailwindcss/postcss": "^4.2.2",
     "apexcharts": "^5.10.4",
     "aws-amplify": "^6.16.2",
-    "next": "16.1.7",
+    "next": "16.4.5",
     "postcss": "^8.5.8",
     "react": "19.2.3",
     "react-apexcharts": "^2.1.0",
@@ -43,7 +43,7 @@
     "constructs": "^10.5.1",
     "esbuild": "^0.25.0",
     "eslint": "^9",
-    "eslint-config-next": "16.1.7",
+    "eslint-config-next": "16.4.5",
     "tsx": "^4.19.0"
   },
   "pnpm": {
